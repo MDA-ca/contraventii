@@ -242,7 +242,7 @@ details.term>summary{padding:10px 0;font-size:14.5px}
 #composer{position:relative}
 .agfab{position:absolute;left:50%;top:-56px;transform:translateX(-50%);width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--pri),var(--navy2));color:#fff;font:inherit;font-size:30px;font-weight:400;line-height:1;padding:0 0 3px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3}
 .agfab:active{transform:translateX(-50%) scale(.94)}
-#chat,#pchat{padding-bottom:64px!important}
+#chat,#pchat,#lchat{padding-bottom:64px!important}
 body.noscroll{overflow:hidden}
 .agenda{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:var(--bg);color:var(--ink)}
 .agenda[hidden]{display:none}
@@ -336,6 +336,9 @@ body.lex .chipbtn.on{background:#0f766e;border-color:#0f766e;color:#fff}
 .lxsit{margin:0 0 6px;font-size:15px}
 .lxsit .vcc{display:inline-block;padding:1px 7px;border-radius:9px;background:rgba(15,118,110,.14);color:#0f766e;font-weight:600;font-size:12px}
 .lxsitn{background:rgba(15,118,110,.08);border-left:3px solid #0f766e;padding:7px 10px;border-radius:0 8px 8px 0;color:inherit;margin:6px 0 9px}
+
+.noteok{margin-top:8px;font-size:14px;font-weight:600;color:var(--pri);display:flex;flex-wrap:wrap;gap:8px;align-items:center}.noteok[hidden]{display:none}
+.noteask .chipbtn.block.on{opacity:.85}.noteask .chipbtn.block.on::after{content:' ✓'}
 </style></head>
 <body>
 <header>
@@ -2022,7 +2025,8 @@ function penCard(a, hlKey, alts, o){
   const cc=o.cc&&o.cc.length?penCcButtons(o.cc):null; if(cc) card.append(cc);
   if(alts&&alts.length) card.append(h('div',{class:'alts'},h('span',{class:'altlbl',text:'Alte articole:'}),
     alts.map(y=>{ const b=PEN_BY[y.id]; return b?h('button',{class:'chipbtn',type:'button',text:'art. '+b.label+' – '+trunc(b.title,42),onclick:()=>pAddBot(penCard(b,null,null,{cc:y.s&&y.s.cc}))}):null; })));
-  card.append(h('div',{class:'btns'},h('button',{class:'btn ghost sm',type:'button',text:'Deschide în fila Articole',onclick:()=>openPenal(a.id,has?hlKey:null)})));
+  const nb=h('button',{class:'btn sm',type:'button',text:'＋ Adaugă în notițe',onclick:()=>noteAskStart('art. '+a.label+' '+PEN.meta.short+(a.title?' – '+a.title:''),a.abr?[]:a.als,pAddBot,'p')});
+  card.append(h('div',{class:'btns'},nb,h('button',{class:'btn ghost sm',type:'button',text:'Deschide în fila Articole',onclick:()=>openPenal(a.id,has?hlKey:null)})));
   if(o.hint!==false) card.append(h('div',{class:'hint',text:'Dacă fapta întrunește elementele unei infracțiuni, nu se aplică procedura contravențională: se urmează Codul de procedură penală. Categoria și prescripția sunt calculate din pedeapsa maximă (art. 16 și 60); 1 unitate convențională = '+PEN.meta.uc+' lei (art. 64).'}));
   card.append(h('div',{class:'hint',text:'Textul Codului penal: '+PEN.meta.src+'. Verifică versiunea în vigoare înainte de a aplica.'}));
   if(o.query) card.append(reportBox(o.query,'penal: art. '+a.label+(has?' '+penAlLab(hlKey):''),'⚑ Nu e ce căutam'));
@@ -2039,6 +2043,7 @@ function pHello(){
 function pSend(text){
   text=(text||'').trim(); if(!text) return;
   pAddUser(text);
+  if(noteAskTry(text,'p')) return;
   if(/^(salut|buna|buna ziua|buna dimineata|buna seara|hello|hi|hei|привет|здравствуйте|добрый день|добрый вечер)\W*$/.test(norm(text).trim())){ pHello(); return; }
   const ref=penParseRef(text), a=ref&&penResolve(ref);
   if(a){ pAddBot(penCard(a,ref.al?ref.al+(ref.alsup?'^'+ref.alsup:''):null,null,{query:text})); return; }
@@ -2116,6 +2121,64 @@ function openPenal(id,k){
   d.querySelectorAll('.penal').forEach(p=>p.classList.toggle('hl',!!k&&p.dataset.k===k));
   setTimeout(()=>{ try{ d.scrollIntoView({block:'start'}); }catch(e){} },30);
 }
+/* ---------- „Adaugă în notițe” de pe cardul unui articol (Alte legi și Penal) ---------- */
+let noteAsk=null;
+function agAddNote(title,body,appendId){
+  const a=agLoad(), now=Date.now();
+  if(appendId){ const x=a.find(z=>z.id===appendId&&agIsNote(z)); if(x){ x.w=(x.w||'').replace(/\s+$/,'')+'\n\n'+body; x.up=now; return agSave(a)?appendId:null; } }
+  const id=now.toString(36)+Math.random().toString(36).slice(2,6);
+  a.push({id:id,k:'n',h:title,w:body,ts:now,up:now}); return agSave(a)?id:null;
+}
+function noteAlText(x){
+  const o=[(x.k?penAlLab(x.k)+' ':'')+(x.d||'')];
+  (x.subs||[]).forEach(z=>o.push('   '+z.l+') '+z.t));
+  (x.x||[]).forEach(t=>o.push(t));
+  if(x.p) o.push('Pedeapsa: '+x.p.charAt(0).toUpperCase()+x.p.slice(1));
+  return o.join('\n');
+}
+const noteAlLab=x=>x.k?'alin. '+penAlLab(x.k):'textul';
+function noteAskStart(title,als,addBot,mode){
+  als=(als||[]).filter(x=>!(/^[-–\s]*abrogat/i.test(x.d||'')&&!(x.subs&&x.subs.length)));
+  if(!als.length){ showToast('Articol abrogat: nu e nimic de adăugat',2400); return; }
+  const ask={title:title,als:als,mode:mode,id:null,done:[]}, all=als.map((x,i)=>i);
+  const openNote=()=>{ openAgenda(); if(ask.id) agEditNote(ask.id); };
+  const status=h('div',{class:'noteok',hidden:true}), btns={};
+  function add(idx,typed){
+    const nw=idx.filter(i=>!ask.done.includes(i));
+    if(!nw.length){ showToast('Deja adăugat în notițe',1600); return; }
+    const id=agAddNote(ask.title,nw.map(i=>noteAlText(als[i])).join('\n\n'),ask.id); if(!id) return;
+    ask.id=id; nw.forEach(i=>{ ask.done.push(i); if(btns[i]) btns[i].classList.add('on'); });
+    const txt='✓ Adăugat în Notițe: '+(ask.done.length===als.length&&als.length>1?'tot articolul':ask.done.slice().sort((a,b)=>a-b).map(i=>noteAlLab(als[i])).join(', '));
+    status.hidden=false; status.textContent=''; status.append(txt+' ',h('button',{class:'btn ghost sm',type:'button',text:'Deschide notița',onclick:openNote}));
+    showToast('Adăugat în notițe ✓',1500);
+    if(typed) addBot(h('div',{class:'card noteask'},h('div',{class:'noteok'},txt+' ',h('button',{class:'btn ghost sm',type:'button',text:'Deschide notița',onclick:openNote}))));
+  }
+  ask.add=add;
+  if(als.length===1){ add([0],true); return; }
+  const card=h('div',{class:'card noteask'},h('p',{text:'Care alineate le adaug în notițe? Apasă pe unul (poți apăsa și pe mai multe, pe rând) sau scrie numărul: „1”, „1,3”, „tot”.'}));
+  als.forEach((x,i)=>{ const b=h('button',{class:'chipbtn block',type:'button',text:(x.k?penAlLab(x.k)+' ':'')+trunc(x.d||(x.subs&&x.subs[0]&&x.subs[0].t)||'',60),onclick:()=>add([i],false)}); btns[i]=b; card.append(b); });
+  card.append(h('button',{class:'chipbtn block',type:'button',text:'Tot articolul',onclick:()=>add(all,false)}),status);
+  noteAsk=ask; addBot(card);
+}
+/* răspuns scris în chat la întrebarea „care alineate”: „1”, „1,3”, „2-4”, „tot” */
+function noteAskTry(text,mode){
+  const ask=noteAsk; if(!ask||ask.mode!==mode) return false;
+  const raw=String(text).toLowerCase().trim();
+  let idx=null;
+  if(/^(tot|toate|tot articolul|tot textul|весь|все|целиком)\.?$/.test(raw)) idx=ask.als.map((x,i)=>i);
+  else {
+    const t=raw.replace(/\b(alin|alineat\w*|al|si|și)\b\.?/g,' ').replace(/(^|[\s,;])(и|п|пункт\S*)(?=[\s,;.]|$)/g,' ').replace(/[()]/g,'').trim();
+    if(t&&/^[\d\s,;.\-–^]+$/.test(t)){
+      const keys=[]; let bad=false;
+      t.split(/[\s,;]+/).filter(Boolean).forEach(tok=>{ tok=tok.replace(/\.$/,''); const r=tok.match(/^(\d+)[-–](\d+)$/);
+        if(r){ const a=+r[1], b=+r[2]; if(b<a||b-a>60) bad=true; else for(let n=a;n<=b;n++) keys.push(String(n)); } else keys.push(tok); });
+      idx=[]; keys.forEach(k=>{ const i=ask.als.findIndex(x=>x.k===k); if(i<0) bad=true; else if(!idx.includes(i)) idx.push(i); });
+      if(bad||!idx.length) idx=null;
+    }
+  }
+  if(!idx){ noteAsk=null; return false; }
+  ask.add(idx,true); return true;
+}
 /* ---------- „Alte legi” (CPP, Legea Poliției, Legea 218, Codul muncii, Codul civil) ---------- */
 const lmsgs=$('#lmsgs');
 let lxSel=null;
@@ -2175,7 +2238,8 @@ function lxCard(a,hlKey,alts,o){
   if(alts&&alts.length) card.append(h('div',{class:'alts'},h('span',{class:'altlbl',text:'Alte articole:'}),
     alts.map(b=>h('button',{class:'chipbtn',type:'button',text:(o.mixed?LX_BY[b.law].short+' · ':'')+'art. '+b.label+' – '+trunc(b.t,38),onclick:()=>lAddBot(lxCard(b,null,null,{query:o.query}))}))));
   const cp=h('button',{class:'btn ghost sm',type:'button',text:'Copiază textul'}); cp.addEventListener('click',()=>copyText(lxPlain(a),cp));
-  card.append(h('div',{class:'btns'},h('button',{class:'btn ghost sm',type:'button',text:'Deschide în fila Articole',onclick:()=>openLx(a.law,a.id)}),cp));
+  const nb=h('button',{class:'btn sm',type:'button',text:'＋ Adaugă în notițe',onclick:()=>noteAskStart('art. '+a.label+' '+meta.short+(a.t?' – '+a.t:''),a.abr?[]:a.a,lAddBot,'l')});
+  card.append(h('div',{class:'btns'},nb,h('button',{class:'btn ghost sm',type:'button',text:'Deschide în fila Articole',onclick:()=>openLx(a.law,a.id)}),cp));
   if(a.law==='civil') card.append(h('div',{class:'hint',text:'Litigiile civile (datorii, contracte, vecini, moștenire) nu sunt în competența poliției: persoana se adresează instanței. Codul civil e aici doar pentru documentare.'}));
   card.append(h('div',{class:'hint',text:meta.name+', '+meta.no+'. Text: '+meta.ver+'. Verifică versiunea în vigoare pe legis.md înainte de a aplica.'}));
   if(o.query) card.append(reportBox(o.query,'alte legi: '+meta.short+' art. '+a.label,'⚑ Nu e ce căutam'));
@@ -2230,6 +2294,7 @@ function lMax(id){ const L=lxLoad(id); let m=0; L.arts.forEach(a=>{ const n=pars
 function lSend(text){
   text=(text||'').trim(); if(!text) return;
   lAddUser(text);
+  if(noteAskTry(text,'l')) return;
   if(/^(salut|buna|buna ziua|buna dimineata|buna seara|hello|hi|hei|привет|здравствуйте|добрый день|добрый вечер)\W*$/.test(norm(text).trim())){ lHello(); return; }
   const p=lxParse(text), law=p.law||lxSel, ids=law?[law]:LX.map(m=>m.id);
   if(p.law&&!p.ref&&!p.rest){
