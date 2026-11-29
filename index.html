@@ -353,6 +353,20 @@ html.liclock body>*:not(#lic):not(script){visibility:hidden}
 .licbtn:disabled{opacity:.6}
 .licmsg{min-height:24px;margin:12px 0 0;font-size:15px;color:#fca5a5}
 .lich{margin-top:20px;color:#94a3b8;font-size:12.5px}
+
+/* anunț versiune nouă */
+.updbar{position:fixed;left:8px;right:8px;top:8px;z-index:9000;display:flex;align-items:center;gap:10px;background:#0f766e;color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 6px 22px rgba(0,0,0,.35);font-size:14px;line-height:1.35}
+.updtx{flex:1}
+.updgo{flex:none;background:#fff;color:#0f766e;font-weight:700;text-decoration:none;padding:9px 14px;border-radius:10px}
+.updx{flex:none;background:transparent;border:0;color:#fff;font-size:18px;padding:4px 6px;cursor:pointer}
+
+/* fereastra de bun venit */
+.wel{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(2,6,23,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.welin{width:100%;max-width:340px;background:var(--surface);color:var(--ink);border-radius:20px;padding:26px 22px 22px;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.45)}
+.welic{width:54px;height:54px;margin:0 auto 12px;border-radius:50%;background:#16a34a;color:#fff;font-size:30px;line-height:54px;font-weight:700}
+.welt{margin:0 0 8px;font-size:24px;font-weight:800}
+.welp{margin:0 0 10px;font-size:15px;line-height:1.5;color:var(--mut)}
+.welgo{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:#2563eb;color:#fff;font:700 17px system-ui,sans-serif;cursor:pointer}
 </style></head>
 <body>
 <header>
@@ -1092,13 +1106,14 @@ function h(tag, attrs){
 const LIC_KEY='asistent_lic', LIC_GRACE=45*86400*1000;
 const LIC_APK=/AsistentAPK/.test(navigator.userAgent), LIC_SAME=!!window.PWA&&!LIC_APK;   /* LIC_SAME: site-ul publicat (același server); altfel APK */
 const LIC_API=LIC_SAME?location.origin:'https://asistent-mai.online';
+const LIC_BUILD=parseInt((navigator.userAgent.match(/AsistentAPK\/(\d+)/)||[])[1],10)||0;   /* numărul versiunii APK (din agentul de utilizator) */
 function licOn(){ return LIC_SAME||LIC_APK; }
 function licGet(){ try{ const o=JSON.parse(localStorage.getItem(LIC_KEY)||'null'); return o&&typeof o==='object'?o:null; }catch(e){ return null; } }
 function licSet(o){ try{ if(o) localStorage.setItem(LIC_KEY,JSON.stringify(o)); else localStorage.removeItem(LIC_KEY); }catch(e){} }
 function licLocalOk(){ const l=licGet(); if(!l||(!l.t&&!LIC_SAME)) return false; const n=Date.now(); if(l.exp&&l.exp*1000<=n) return false; return n-(l.chk||0)<=LIC_GRACE; }
 let licBox=null, licLast=0;
 function licFmt(v){ v=String(v).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12); return v.replace(/(.{4})(?=.)/g,'$1-'); }
-function licUnlock(){ if(licBox){ licBox.remove(); licBox=null; } document.documentElement.classList.remove('liclock'); licBar(); }
+function licUnlock(){ if(licBox){ licBox.remove(); licBox=null; } document.documentElement.classList.remove('liclock'); licBar(); welcomeMaybe(); }
 function licLock(msg,busy){
   document.documentElement.classList.add('liclock');
   if(!licBox){
@@ -1112,7 +1127,7 @@ function licLock(msg,busy){
       try{
         const r=await fetch(LIC_API+'/api/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:inp.value}),credentials:LIC_SAME?'same-origin':'omit'});
         const j=await r.json().catch(()=>({}));
-        if(j&&j.ok){ licSet({t:j.token,exp:j.exp||0,chk:Date.now()}); licLast=Date.now(); licUnlock(); showToast('Acces activat',2200); }
+        if(j&&j.ok){ licSet({t:j.token,exp:j.exp||0,chk:Date.now()}); licLast=Date.now(); try{ localStorage.setItem(WEL_KEY,'1'); }catch(e){} licUnlock(); }
         else m.textContent=(j&&j.msg)||'Cod invalid sau expirat.';
       }catch(e){ m.textContent='Fără internet. Pentru activare ai nevoie de conexiune.'; }
       btn.disabled=false; btn.textContent='Activează';
@@ -1137,7 +1152,7 @@ async function licCheck(){
   const l=licGet(); const hd={}; if(l&&l.t) hd.Authorization='Bearer '+l.t;
   try{
     const r=await fetch(LIC_API+'/api/check',{headers:hd,credentials:LIC_SAME?'same-origin':'omit',cache:'no-store'});
-    if(r.ok){ const j=await r.json().catch(()=>({})); licSet({t:(l&&l.t)||null,exp:(j&&j.exp)||0,chk:Date.now()}); licLast=Date.now(); licUnlock(); return; }
+    if(r.ok){ const j=await r.json().catch(()=>({})); licSet({t:(l&&l.t)||null,exp:(j&&j.exp)||0,chk:Date.now()}); licLast=Date.now(); licUnlock(); updShow(j&&j.apk); return; }
     if(r.status===401){
       const j=await r.json().catch(()=>({}));
       licSet(null); licLast=0;
@@ -1152,7 +1167,35 @@ async function licCheck(){
 function licBar(){
   const box=document.getElementById('cnt'); if(!box||!licOn()) return;
   let e=document.getElementById('licinfo'); if(!e){ e=h('div',{class:'hint',id:'licinfo'}); box.after(e); }
-  const l=licGet(); e.textContent=l&&l.t?('Acces cu invitație: '+(l.exp?'valabil până la '+new Date(l.exp*1000).toLocaleDateString('ro-RO')+'.':'fără dată de expirare.')):'';
+  const l=licGet(); e.textContent=l&&l.t?('Acces cu invitație: '+(l.exp?'valabil până la '+new Date(l.exp*1000).toLocaleDateString('ro-RO')+'.':'fără dată de expirare.')+(LIC_BUILD?' Versiunea aplicației: '+LIC_BUILD+'.':'')):'';
+}
+/* fereastra de bun venit: apare o singură dată, imediat după activarea codului (steagul îl pune pagina de acces sau ecranul cu cod din APK) */
+const WEL_KEY='asistent_welcome';
+function welcomeMaybe(){
+  let on=false; try{ on=localStorage.getItem(WEL_KEY)==='1'; }catch(e){}
+  if(!on||licBox||document.getElementById('wel')) return;
+  const l=licGet(), ex=l&&l.exp?new Date(l.exp*1000).toLocaleDateString('ro-RO'):'';
+  const done=()=>{ try{ localStorage.removeItem(WEL_KEY); }catch(e){} const w=document.getElementById('wel'); if(w) w.remove(); };
+  const go=h('button',{class:'welgo',type:'button',id:'welgo',text:'Începe',onclick:done});
+  document.body.append(h('div',{class:'wel',id:'wel',role:'dialog','aria-modal':'true','aria-labelledby':'welt'},
+    h('div',{class:'welin'},
+      h('div',{class:'welic','aria-hidden':'true',text:'✓'}),
+      h('h2',{class:'welt',id:'welt',text:'Bun venit!'}),
+      h('p',{class:'welp',text:'Accesul tău la Asistent contravenții este activat'+(ex?' și e valabil până la '+ex:'')+'.'}),
+      h('p',{class:'welp',text:'Descrie fapta în chat și primești articolul, sancțiunea și fabula pentru procesul-verbal. Aplicația merge și fără internet.'}),
+      go)));
+  setTimeout(()=>{ try{ go.focus(); }catch(e){} },50);
+}
+/* anunț: există o versiune nouă a APK-ului (doar în aplicația Android; site-ul se actualizează singur) */
+function updShow(a){
+  if(!LIC_APK||!LIC_BUILD||!a||!(a.build>LIC_BUILD)) return;
+  try{ if(localStorage.getItem('asistent_upd_skip')===String(a.build)) return; }catch(e){}
+  const l=licGet(); if(!l||!l.t||document.getElementById('updbar')) return;
+  const bar=h('div',{class:'updbar',id:'updbar',role:'status'},
+    h('div',{class:'updtx'},h('b',{text:'Versiune nouă a aplicației'}),h('span',{text:' (nr. '+a.build+'). Instalează-o peste cea veche; notițele rămân.'})),
+    h('a',{class:'updgo',href:LIC_API+'/apk?t='+encodeURIComponent(l.t),text:'Descarcă'}),
+    h('button',{class:'updx',type:'button','aria-label':'Mai târziu',text:'✕',onclick:()=>{ try{ localStorage.setItem('asistent_upd_skip',String(a.build)); }catch(e){} bar.remove(); }}));
+  document.body.append(bar);
 }
 if(licOn()){
   if(licLocalOk()){ setTimeout(licCheck,600); licBar(); }

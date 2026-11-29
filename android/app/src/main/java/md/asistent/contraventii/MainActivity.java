@@ -45,7 +45,9 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
-        s.setUserAgentString(s.getUserAgentString() + " AsistentAPK");
+        int vc = 0;
+        try { vc = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception ignored) { }
+        s.setUserAgentString(s.getUserAgentString() + " AsistentAPK/" + vc);
 
         web.addJavascriptInterface(new PrintBridge(), "AndroidPrint");
 

@@ -57,6 +57,10 @@ jobs:
           mkdir -p _site/downloads
           gh release download --repo "$GITHUB_REPOSITORY" --pattern 'asistent-contraventii.apk' --dir _site/downloads || echo "::notice::Nu există încă un APK publicat."
           if [ -f _site/downloads/asistent-contraventii.apk ]; then mv _site/downloads/asistent-contraventii.apk _site/downloads/asistent.apk; fi
+          # numărul versiunii (din eticheta apk-NN) — aplicația îl compară cu al ei și anunță „versiune nouă”
+          TAG=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName 2>/dev/null || true)
+          N="${TAG#apk-}"
+          if [ -f _site/downloads/asistent.apk ] && [[ "$N" =~ ^[0-9]+$ ]]; then echo "{\"build\":$N}" > _site/downloads/version.json; fi
 
       - name: Publică pe Cloudflare Pages (asistent-mai)
         if: steps.chk.outputs.ok == 'true'
