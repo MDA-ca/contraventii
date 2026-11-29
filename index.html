@@ -45,7 +45,7 @@ header .sub{font-size:12px;opacity:.78;margin-top:2px;white-space:nowrap;overflo
 .toast.on{opacity:1}
 
 /* zone de derulare */
-#chat,#pchat,#browse,#pbrowse,#signs,#permis,#law,#blanc{flex:1;overflow-y:auto;padding:14px 12px 18px;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+#chat,#pchat,#browse,#pbrowse,#signs,#permis,#law,#blanc,#lchat,#lbrowse,#kchat,#kcont,#kdrep,#locked{flex:1;min-height:0;overflow-y:auto;padding:14px 12px 18px;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
 
 /* mesaje */
 .msg{display:flex;margin:10px 0}.msg.user{justify-content:flex-end}
@@ -188,11 +188,11 @@ details.term>summary{padding:10px 0;font-size:14.5px}
 .phint{margin:-2px 0 8px;padding:10px 12px;border:1px solid var(--warnb);background:var(--warn);color:var(--ink);border-radius:12px;font-size:14px;line-height:1.4;display:grid;gap:8px}
 .pfoot{margin-top:12px}
 [hidden]{display:none!important}
-@media(min-width:760px){
+@media(min-width:760px) and (max-width:999px){
   body{align-items:center}
-  header,#chat,#browse,#signs,#permis,#law,#blanc,footer,#composer,.confirm{width:100%;max-width:860px}
+  header,#chat,#browse,#signs,#permis,#law,#blanc,#kchat,#kcont,#kdrep,#locked,#pchat,#pbrowse,#lchat,#lbrowse,footer,#composer,.confirm{width:100%;max-width:860px}
   header{border-radius:0 0 22px 22px}
-  #chat,#browse,#signs,#permis,#law,#blanc{padding:18px 16px}
+  #chat,#browse,#signs,#permis,#law,#blanc,#kchat,#kcont,#kdrep,#locked,#pchat,#pbrowse,#lchat,#lbrowse{padding:18px 16px}
 }
 @media (max-width:360px){.iconbtn .tx{display:none}header .sub{display:none}}
 
@@ -416,6 +416,45 @@ body.cet header{background-image:linear-gradient(135deg,#0f766e,#0a1f44)}
 .kdh.o{color:#b45309}
 .kul{margin:0 14px 12px;padding-left:20px;font-size:15px;line-height:1.5}
 .kul li{margin:6px 0}
+
+/* ===== Versiunea pentru calculator (≥1000px): meniu în stânga, conținut lat ===== */
+@media (min-width:1000px){
+  body{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto auto;height:100dvh;align-items:stretch}
+  header{grid-column:1;grid-row:1 / -1;display:flex;flex-direction:column;align-self:stretch;width:auto;max-width:none;border-radius:0;padding:26px 16px 20px;overflow-y:auto;box-shadow:6px 0 26px rgba(10,31,68,.22)}
+  .hrow{gap:12px}
+  .logo{width:48px;height:48px;border-radius:15px}.logo svg{width:30px;height:30px}
+  header h1{font-size:20px}
+  header .sub{white-space:normal;overflow:visible;font-size:12.5px;line-height:1.35}
+  .modes::before,.tabs::before{display:block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.6;padding:6px 10px 4px}
+  .modes::before{content:"Secțiune"}.tabs::before{content:"Meniu"}
+  .modes,.modes.m4{flex-direction:column;gap:3px;margin-top:26px;padding:6px;border-radius:16px}
+  .mode,.modes.m4 .mode,.mode[data-m=c],.mode[data-m=p]{flex:none;text-align:left;padding:11px 14px;font-size:15px;border-radius:11px;letter-spacing:0}
+  .tabs{flex-direction:column;gap:3px;margin-top:14px;padding:6px;border-radius:16px;overflow:visible}
+  .tab{flex:none;text-align:left;padding:10px 14px;font-size:14.5px;white-space:normal;border-radius:11px;letter-spacing:0}
+  .mode:not(.on):hover,.tab:not(.on):hover{background:rgba(255,255,255,.1)}
+  main{grid-column:2;grid-row:1;padding:30px 48px 26px!important}
+  main>*{width:100%;max-width:1080px;margin-left:auto;margin-right:auto}
+  #msgs,#kmsgs,#pmsgs,#lmsgs{max-width:960px}
+  .bubble{max-width:70%}
+  #list,#blist,#plist,#llist,#lblist,#pblist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  #list .item,#blist .item,#plist .item,#llist .item,#lblist .item,#pblist .item{margin:0}
+  .sgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  #fq,#sq,#pq,#lq,#bq,#pbq,#lbq{font-size:16px;padding:13px 16px}
+  .confirm{grid-column:2;grid-row:2}
+  #composer{grid-column:2;grid-row:3;padding:12px max(48px,calc((100% - 960px)/2))}
+  footer{grid-column:2;grid-row:4;padding-left:max(48px,calc((100% - 960px)/2));padding-right:max(48px,calc((100% - 960px)/2))}
+  .toast{left:calc(50% + 150px)}
+  .agfab{left:auto;right:max(48px,calc((100% - 960px)/2));transform:none}.agfab:active{transform:scale(.94)}
+  .agenda{inset:4vh auto 4vh 50%;width:min(900px,92vw);transform:translateX(-50%);border-radius:22px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.5);outline:100vmax solid rgba(2,6,23,.58)}
+}
+@media (min-width:1000px) and (max-width:1279px){
+  #list,#blist,#plist,#llist,#lblist,#pblist{grid-template-columns:minmax(0,1fr)}
+  main{padding:26px 32px 22px!important}
+}
+@media (min-width:1700px){
+  #list,#blist,#plist,#llist,#lblist,#pblist{grid-template-columns:repeat(3,minmax(0,1fr))}
+  main>*{max-width:1280px}
+}
 </style></head>
 <body>
 <header>
@@ -2772,7 +2811,7 @@ function lockedView(t){
     h('div',{class:'lockic','aria-hidden':'true',text:'⚠'}),
     h('h2',{text:'Atenție'}),
     h('p',{class:'lockp',text:'Aici au acces doar polițiștii și agenții constatatori.'}),
-    h('p',{class:'lockq',text:(LOCK_NAME[t]||'Această secțiune')+(t==='blanc'?' sunt':' este')+' pentru uz profesional și '+(t==='blanc'?'nu sunt incluse':'nu este inclusă')+' în accesul tău. Dacă lucrezi în poliție și ai nevoie, cere accesul de la administrator.'}),
+    h('p',{class:'lockq',text:(LOCK_NAME[t]||'Această secțiune')+(t==='blanc'?' sunt':' este')+' pentru uz profesional și '+(t==='blanc'?'nu sunt incluse':'nu este inclusă')+' în accesul tău. Dacă lucrezi în poliție și ai nevoie, cere accesul de la cel care ți-a dat codul.'}),
     can('cet')?h('button',{class:'btn lockbtn',type:'button',text:'Înapoi la „Cetățean”',onclick:()=>setMode('k')}):null));
 }
 
@@ -2780,7 +2819,8 @@ function lockedView(t){
 var kWait=null, kPre=null;
 function kScroll(){ const m=$('#kchat'); if(m) m.scrollTop=m.scrollHeight; }
 function kUser(t){ $('#kmsgs').append(h('div',{class:'msg user'},h('div',{class:'bubble',text:t}))); kScroll(); }
-function kAdd(node){ const w=h('div',{class:'msg bot'}); w.append(node); $('#kmsgs').append(w); kScroll(); return w; }
+function kTop(w){ const m=$('#kchat'); if(!m) return; const r=w.getBoundingClientRect(), mr=m.getBoundingClientRect(); m.scrollTop+=r.top-mr.top-8; }
+function kAdd(node){ const w=h('div',{class:'msg bot'}); w.append(node); $('#kmsgs').append(w); kTop(w); return w; }
 function clearKChat(){ $('#kmsgs').innerHTML=''; kWait=null; $('#q').value=''; $('#q').style.height='auto'; kHello(); $('#kchat').scrollTop=0; showToast('Istoricul a fost șters'); }
 function kHello(){
   const badge=h('div',{class:'badge'}); badge.innerHTML=SHIELD;
