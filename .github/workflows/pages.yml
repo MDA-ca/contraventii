@@ -13,6 +13,8 @@ on:
       - '*.png'
       - 'tutorial.mp4'
       - 'tutorial-poster.jpg'
+      - 'tutorial2.mp4'
+      - 'tutorial2-poster.jpg'
       - '.github/workflows/pages.yml'
   workflow_run:
     workflows: ["Build APK"]
@@ -47,7 +49,7 @@ jobs:
           mkdir _site
           cp index.html sw.js manifest.webmanifest _worker.js _headers _routes.json \
              favicon.png apple-touch-icon.png icon-192.png icon-512.png icon-maskable-512.png \
-             tutorial.mp4 tutorial-poster.jpg _site/
+             tutorial.mp4 tutorial-poster.jpg tutorial2.mp4 tutorial2-poster.jpg _site/
 
       - name: Adaug ultimul APK (se descarcă de pe site doar cu cod de invitație)
         if: steps.chk.outputs.ok == 'true'
