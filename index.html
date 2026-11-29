@@ -455,6 +455,22 @@ body.cet header{background-image:linear-gradient(135deg,#0f766e,#0a1f44)}
   #list,#blist,#plist,#llist,#lblist,#pblist{grid-template-columns:repeat(3,minmax(0,1fr))}
   main>*{max-width:1280px}
 }
+
+/* ===== Meniul secțiunii (☰) pe telefon și tabletă: bara de file devine o listă ===== */
+.menurow{display:flex;align-items:center;gap:11px;margin-top:11px;padding-bottom:13px;cursor:pointer}
+.menubtn{width:46px;height:42px;flex:none;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.13);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.menubtn svg{width:24px;height:24px;display:block}
+.menubtn:active{transform:scale(.95)}
+.menulbl{font-size:16px;font-weight:700;color:#fff}
+.menulbl::after{content:"▾";margin-left:8px;opacity:.7;font-size:.9em}
+header.menu-open .menulbl::after{content:"▴"}
+@media (max-width:999px){
+  header .tabs{display:none}
+  header.menu-open .tabs:not([hidden]){display:flex;flex-direction:column;gap:2px;position:absolute;left:10px;right:10px;top:calc(100% - 6px);z-index:40;margin:0;padding:6px;overflow:visible;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(2,6,23,.45)}
+  header.menu-open .tab{flex:none;text-align:left;padding:13px 14px;font-size:16px;font-weight:600;color:var(--ink);border-radius:11px;white-space:normal;letter-spacing:0}
+  header.menu-open .tab.on{background:color-mix(in srgb,var(--pri2) 14%,var(--surface));color:var(--pri2)}
+}
+@media (min-width:1000px){ .menurow{display:none} }
 </style></head>
 <body>
 <header>
@@ -463,6 +479,7 @@ body.cet header{background-image:linear-gradient(135deg,#0f766e,#0a1f44)}
 <div class="ttl"><h1>Asistent contravenții</h1><div class="sub">Articol · sancțiune · fabulă pentru procesul-verbal</div></div>
 </div>
 <div class="modes" role="tablist" aria-label="Codul"><button class="mode" data-m="k" type="button" role="tab" aria-selected="false" hidden>Cetățean</button><button class="mode on" data-m="c" type="button" role="tab" aria-selected="true">Contravențional</button><button class="mode" data-m="p" type="button" role="tab" aria-selected="false">Penal</button><button class="mode" data-m="l" type="button" role="tab" aria-selected="false">Alte legi</button></div>
+<div class="menurow" id="menurow"><button class="menubtn" id="menubtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Meniul secțiunii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span class="menulbl" id="menulbl"></span></div>
 <div class="tabs" id="ctabs"><button class="tab on" data-t="chat" type="button">Chat</button><button class="tab" data-t="browse" type="button">Articole</button><button class="tab" data-t="signs" type="button">Indicatoare</button><button class="tab" data-t="permis" type="button">Permis</button><button class="tab" data-t="law" type="button">Legea 45</button><button class="tab" data-t="blanc" type="button">Blancuri</button></div>
 <div class="tabs" id="ktabs" hidden><button class="tab on" data-t="kchat" type="button">Amenda</button><button class="tab" data-t="kcont" type="button">Contestație</button><button class="tab" data-t="kdrep" type="button">Drepturi</button><button class="tab" data-t="signs" type="button">Indicatoare</button></div>
 <div class="tabs" id="ltabs" hidden><button class="tab on" data-t="lchat" type="button">Chat</button><button class="tab" data-t="lbrowse" type="button">Articole</button></div>
@@ -1996,6 +2013,7 @@ function send0(text){
   addUser(text);
   const aref=parseArtRef(text);
   if(aref){ handleArtRef(text, aref); return; }
+  if(blancTrigger(text)&&!can('bla')){ addBot(h('div',{class:'card'},h('p',{text:'Blancurile (formularele de tipărit) sunt pentru uz profesional și nu sunt incluse în accesul tău. Dacă lucrezi în poliție și ai nevoie, cere accesul de la cel care ți-a dat codul.'}))); return; }
   if(blancTrigger(text)){ const bh=blancSearch(text,4);
     if(bh.length){ addBot(blancCard(text,bh.slice(0,4))); return; }
     addBot(h('div',{class:'card'},h('p',{text:'Nu am găsit blancul. Deschide fila „Blancuri” și caută după un cuvânt din denumire.'}),h('div',{class:'btns'},h('button',{class:'btn ghost sm',type:'button',text:'Toate blancurile',onclick:()=>showTab('blanc')})))); return; }
@@ -2177,7 +2195,7 @@ pqIn.addEventListener('input',renderPermis);
 const TABS_ALL=['chat','browse','signs','permis','law','blanc','pchat','pbrowse','lchat','lbrowse','kchat','kcont','kdrep','locked'];
 var curTab='chat';
 const TAB_MODE={chat:'c',browse:'c',permis:'c',law:'c',blanc:'c',pchat:'p',pbrowse:'p',lchat:'l',lbrowse:'l',kchat:'k',kcont:'k',kdrep:'k'};
-const TAB_PERM={chat:'con',browse:'con',permis:'con',law:'con',signs:'sem',blanc:'bla',pchat:'pen',pbrowse:'pen',lchat:'lex',lbrowse:'lex',kchat:'cet',kcont:'cet',kdrep:'cet'};
+const TAB_PERM={chat:'con',browse:'con',permis:'bla',law:'con',signs:'sem',blanc:'bla',pchat:'pen',pbrowse:'pen',lchat:'lex',lbrowse:'lex',kchat:'cet',kcont:'cet',kdrep:'cet'};
 function showTab(t){
   let tm=TAB_MODE[t]; if(t==='signs') tm=(curMode==='k')?'k':'c';
   if(tm!==curMode) applyMode(tm);
@@ -2193,6 +2211,7 @@ function showTab(t){
     if(t==='kcont') renderKCont(); if(t==='kdrep') renderKDrep();
   }
   document.querySelectorAll('.tab').forEach(b=>{ b.classList.toggle('on',b.dataset.t===t); if(b.dataset.t===t&&b.scrollIntoView){ try{ b.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){} } });
+  menuSync();
   if(ok){ if(t==='chat') scrollEnd(); if(t==='pchat') pScroll(); if(t==='lchat') lScroll(); if(t==='kchat') kScroll(); } }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.t)));
 /* ---------- Cod penal (fereastra „Penal”) ---------- */
@@ -2814,6 +2833,15 @@ function lockedView(t){
     h('p',{class:'lockq',text:(LOCK_NAME[t]||'Această secțiune')+(t==='blanc'?' sunt':' este')+' pentru uz profesional și '+(t==='blanc'?'nu sunt incluse':'nu este inclusă')+' în accesul tău. Dacă lucrezi în poliție și ai nevoie, cere accesul de la cel care ți-a dat codul.'}),
     can('cet')?h('button',{class:'btn lockbtn',type:'button',text:'Înapoi la „Cetățean”',onclick:()=>setMode('k')}):null));
 }
+
+/* ---------- meniul secțiunii (☰): Chat, Articole, Indicatoare… ---------- */
+const menuHdr=document.querySelector('header'), menuBtn=$('#menubtn');
+function menuClose(){ menuHdr.classList.remove('menu-open'); menuBtn.setAttribute('aria-expanded','false'); }
+function menuSync(){ const on=document.querySelector('header .tabs:not([hidden]) .tab.on'); const l=$('#menulbl'); if(l) l.textContent=on?on.textContent:''; menuClose(); }
+function menuToggle(e){ e.stopPropagation(); const o=!menuHdr.classList.contains('menu-open'); menuHdr.classList.toggle('menu-open',o); menuBtn.setAttribute('aria-expanded',o?'true':'false'); }
+$('#menurow').addEventListener('click',menuToggle);
+document.addEventListener('click',e=>{ if(menuHdr.classList.contains('menu-open')&&!e.target.closest('.tabs')) menuClose(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') menuClose(); });
 
 /* ---------- chatul „Amenda” ---------- */
 var kWait=null, kPre=null;
