@@ -1,6 +1,6 @@
 /* Service worker – păstrează aplicația pentru lucru fără internet. Versiunea se schimbă automat la fiecare actualizare.
    Acces cu invitație: dacă serverul răspunde 401 cu antetul x-gate, copia salvată se șterge (licență lipsă / revocată / expirată). */
-const V='1f26eab3b6';
+const V='93f6070d8b';
 const CACHE='contraventii-'+V;
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','favicon.png'];
 const isGate=r=>!!r&&r.status===401&&r.headers.get('x-gate')==='1';
