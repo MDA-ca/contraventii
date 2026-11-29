@@ -12,6 +12,9 @@ on:
       - '_routes.json'
       - '*.png'
       - '.github/workflows/pages.yml'
+  workflow_run:
+    workflows: ["Build APK"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -42,6 +45,15 @@ jobs:
           mkdir _site
           cp index.html sw.js manifest.webmanifest _worker.js _headers _routes.json \
              favicon.png apple-touch-icon.png icon-192.png icon-512.png icon-maskable-512.png _site/
+
+      - name: Adaug ultimul APK (se descarcă de pe site doar cu cod de invitație)
+        if: steps.chk.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _site/downloads
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern 'asistent-contraventii.apk' --dir _site/downloads || echo "::notice::Nu există încă un APK publicat."
+          if [ -f _site/downloads/asistent-contraventii.apk ]; then mv _site/downloads/asistent-contraventii.apk _site/downloads/asistent.apk; fi
 
       - name: Publică pe Cloudflare Pages (asistent-mai)
         if: steps.chk.outputs.ok == 'true'

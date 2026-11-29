@@ -340,6 +340,19 @@ body.lex .chipbtn.on{background:#0f766e;border-color:#0f766e;color:#fff}
 .noteok{margin-top:8px;font-size:14px;font-weight:600;color:var(--pri);display:flex;flex-wrap:wrap;gap:8px;align-items:center}.noteok[hidden]{display:none}
 .noteask .chipbtn.block.on{opacity:.85}.noteask .chipbtn.block.on::after{content:' ✓'}
 .noteall{margin:8px 0 10px}.noteal{margin:8px 0;padding:10px 12px}.notealtx{white-space:pre-wrap;margin-bottom:8px}.noteal .btn.on{background:#0f766e;border-color:#0f766e;color:#fff}
+
+/* acces cu invitație */
+html.liclock body>*:not(#lic):not(script){visibility:hidden}
+.lic{position:fixed;inset:0;z-index:99999;background:#0a1f44;color:#f1f5f9;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.licin{width:100%;max-width:380px;text-align:center}
+.lict{font-size:22px;font-weight:700;margin-bottom:8px}
+.licp{margin:6px 0 16px;color:#cbd5e1}
+.licinp{width:100%;font:600 22px/1.2 ui-monospace,Consolas,monospace;letter-spacing:2px;text-align:center;text-transform:uppercase;padding:14px 10px;border-radius:12px;border:2px solid #334e8a;background:#0f2a5c;color:#fff;outline:none}
+.licinp:focus{border-color:#60a5fa}
+.licbtn{display:block;width:100%;margin-top:12px;padding:14px;border-radius:12px;border:0;background:#2563eb;color:#fff;font:600 17px system-ui,sans-serif;cursor:pointer}
+.licbtn:disabled{opacity:.6}
+.licmsg{min-height:24px;margin:12px 0 0;font-size:15px;color:#fca5a5}
+.lich{margin-top:20px;color:#94a3b8;font-size:12.5px}
 </style></head>
 <body>
 <header>
@@ -1072,6 +1085,80 @@ function h(tag, attrs){
   }
   for(let i=2;i<arguments.length;i++){ [].concat(arguments[i]).forEach(c=>{ if(c==null||c===false) return; e.append(c.nodeType?c:document.createTextNode(c)); }); }
   return e;
+}
+/* ---------- acces cu invitație ----------
+   Se aplică în APK și pe site-ul publicat. Fără licență valabilă apare ecranul cu cod de invitație.
+   Licența se verifică pe server la deschidere (când e internet); offline merge până expiră sau cel mult 45 de zile fără verificare. */
+const LIC_KEY='asistent_lic', LIC_GRACE=45*86400*1000;
+const LIC_APK=/AsistentAPK/.test(navigator.userAgent), LIC_SAME=!!window.PWA&&!LIC_APK;   /* LIC_SAME: site-ul publicat (același server); altfel APK */
+const LIC_API=LIC_SAME?location.origin:'https://asistent-mai.online';
+function licOn(){ return LIC_SAME||LIC_APK; }
+function licGet(){ try{ const o=JSON.parse(localStorage.getItem(LIC_KEY)||'null'); return o&&typeof o==='object'?o:null; }catch(e){ return null; } }
+function licSet(o){ try{ if(o) localStorage.setItem(LIC_KEY,JSON.stringify(o)); else localStorage.removeItem(LIC_KEY); }catch(e){} }
+function licLocalOk(){ const l=licGet(); if(!l||(!l.t&&!LIC_SAME)) return false; const n=Date.now(); if(l.exp&&l.exp*1000<=n) return false; return n-(l.chk||0)<=LIC_GRACE; }
+let licBox=null, licLast=0;
+function licFmt(v){ v=String(v).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12); return v.replace(/(.{4})(?=.)/g,'$1-'); }
+function licUnlock(){ if(licBox){ licBox.remove(); licBox=null; } document.documentElement.classList.remove('liclock'); licBar(); }
+function licLock(msg,busy){
+  document.documentElement.classList.add('liclock');
+  if(!licBox){
+    const inp=h('input',{id:'licc',class:'licinp',inputmode:'text',autocapitalize:'characters',autocomplete:'off',autocorrect:'off',spellcheck:'false',placeholder:'XXXX-XXXX-XXXX',maxlength:'14','aria-label':'Cod de invitație'});
+    inp.addEventListener('input',()=>{ inp.value=licFmt(inp.value); });
+    const m=h('p',{class:'licmsg',id:'licm',role:'status'});
+    const btn=h('button',{class:'licbtn',type:'button',id:'licgo',text:'Activează'});
+    const go=async()=>{
+      if(inp.value.length<14){ m.textContent='Codul are 12 caractere (XXXX-XXXX-XXXX).'; return; }
+      btn.disabled=true; btn.textContent='Se verifică…'; m.textContent='';
+      try{
+        const r=await fetch(LIC_API+'/api/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:inp.value}),credentials:LIC_SAME?'same-origin':'omit'});
+        const j=await r.json().catch(()=>({}));
+        if(j&&j.ok){ licSet({t:j.token,exp:j.exp||0,chk:Date.now()}); licLast=Date.now(); licUnlock(); showToast('Acces activat',2200); }
+        else m.textContent=(j&&j.msg)||'Cod invalid sau expirat.';
+      }catch(e){ m.textContent='Fără internet. Pentru activare ai nevoie de conexiune.'; }
+      btn.disabled=false; btn.textContent='Activează';
+    };
+    btn.addEventListener('click',go);
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
+    licBox=h('div',{class:'lic',id:'lic',role:'dialog','aria-modal':'true'},
+      h('div',{class:'licin'},
+        h('div',{class:'lict',text:'Asistent contravenții'}),
+        h('p',{class:'licp',id:'licp',text:'Acces doar cu invitație. Introdu codul primit.'}),
+        inp,btn,m,
+        h('div',{class:'lich',text:'Codul este valabil o singură dată și doar o perioadă limitată.'})));
+    document.body.append(licBox);
+  }
+  const p=licBox.querySelector('#licp'), f=licBox.querySelector('#licc'), b=licBox.querySelector('#licgo');
+  f.hidden=b.hidden=!!busy; licBox.querySelector('.lich').hidden=!!busy;
+  p.textContent=busy?'Se verifică accesul…':'Acces doar cu invitație. Introdu codul primit.';
+  licBox.querySelector('#licm').textContent=msg||'';
+}
+async function licCheck(){
+  if(!licOn()) return;
+  const l=licGet(); const hd={}; if(l&&l.t) hd.Authorization='Bearer '+l.t;
+  try{
+    const r=await fetch(LIC_API+'/api/check',{headers:hd,credentials:LIC_SAME?'same-origin':'omit',cache:'no-store'});
+    if(r.ok){ const j=await r.json().catch(()=>({})); licSet({t:(l&&l.t)||null,exp:(j&&j.exp)||0,chk:Date.now()}); licLast=Date.now(); licUnlock(); return; }
+    if(r.status===401){
+      const j=await r.json().catch(()=>({}));
+      licSet(null); licLast=0;
+      if(LIC_SAME&&window.caches) caches.keys().then(ks=>ks.filter(k=>k.indexOf('contraventii-')===0).forEach(k=>caches.delete(k))).catch(()=>{});
+      licLock(j&&j.reason==='expired'?'Accesul a expirat. Cere un cod nou.':(j&&j.reason==='revoked'?'Accesul a fost oprit. Cere un cod nou.':''));
+      return;
+    }
+  }catch(e){ /* fără internet sau server indisponibil */ }
+  if(licLocalOk()||(LIC_SAME&&!l)){ licUnlock(); return; }
+  licLock(l&&l.t?'Nu s-a putut verifica accesul de mai mult timp. Conectează-te la internet.':'Pentru prima activare ai nevoie de internet.');
+}
+function licBar(){
+  const box=document.getElementById('cnt'); if(!box||!licOn()) return;
+  let e=document.getElementById('licinfo'); if(!e){ e=h('div',{class:'hint',id:'licinfo'}); box.after(e); }
+  const l=licGet(); e.textContent=l&&l.t?('Acces cu invitație: '+(l.exp?'valabil până la '+new Date(l.exp*1000).toLocaleDateString('ro-RO')+'.':'fără dată de expirare.')):'';
+}
+if(licOn()){
+  if(licLocalOk()){ setTimeout(licCheck,600); licBar(); }
+  else{ licLock('',LIC_SAME&&!licGet()); licCheck(); }
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&Date.now()-licLast>6*3600*1000) licCheck(); });
+  window.addEventListener('online',()=>{ if(Date.now()-licLast>600*1000) licCheck(); });
 }
 const PHOTOS=new Set();
 const MODE_KEY='asistent_mod';
@@ -2403,7 +2490,7 @@ document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{ i
    și tipul (apk / pwa / web), ca să afle cineva câte telefoane o folosesc. Nu se trimite niciodată ce scrii sau cauți. */
 const CNT_URL='https://asistent-mai.pages.dev/api/hit', CNT_OFF='asistent_nu_numara', CNT_ID='asistent_id', CNT_DAY='asistent_ping';
 function cntApk(){ return /AsistentAPK/.test(navigator.userAgent); }
-function cntEligible(){ return cntApk() || location.hostname==='asistent-mai.pages.dev'; }
+function cntEligible(){ return cntApk() || location.hostname==='asistent-mai.pages.dev' || location.hostname==='asistent-mai.online'; }
 function cntLs(k,v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} return null; }
 function cntPing(){
   if(!cntEligible() || cntLs(CNT_OFF)==='1' || navigator.onLine===false) return;
