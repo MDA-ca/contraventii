@@ -339,6 +339,7 @@ body.lex .chipbtn.on{background:#0f766e;border-color:#0f766e;color:#fff}
 
 .noteok{margin-top:8px;font-size:14px;font-weight:600;color:var(--pri);display:flex;flex-wrap:wrap;gap:8px;align-items:center}.noteok[hidden]{display:none}
 .noteask .chipbtn.block.on{opacity:.85}.noteask .chipbtn.block.on::after{content:' ✓'}
+.noteall{margin:8px 0 10px}.noteal{margin:8px 0;padding:10px 12px}.notealtx{white-space:pre-wrap;margin-bottom:8px}.noteal .btn.on{background:#0f766e;border-color:#0f766e;color:#fff}
 </style></head>
 <body>
 <header>
@@ -2138,16 +2139,15 @@ function noteAlText(x){
 }
 const noteAlLab=x=>x.k?'alin. '+penAlLab(x.k):'textul';
 function noteAskStart(title,als,addBot,mode){
-  als=(als||[]).filter(x=>!(/^[-–\s]*abrogat/i.test(x.d||'')&&!(x.subs&&x.subs.length)));
-  if(!als.length){ showToast('Articol abrogat: nu e nimic de adăugat',2400); return; }
+  if(!als||!als.length){ showToast('Articol abrogat: nu e nimic de adăugat',2400); return; }
   const ask={title:title,als:als,mode:mode,id:null,done:[]}, all=als.map((x,i)=>i);
   const openNote=()=>{ openAgenda(); if(ask.id) agEditNote(ask.id); };
-  const status=h('div',{class:'noteok',hidden:true}), btns={};
+  const status=h('div',{class:'noteok',hidden:true}), btns={}, fbtns={};
   function add(idx,typed){
     const nw=idx.filter(i=>!ask.done.includes(i));
     if(!nw.length){ showToast('Deja adăugat în notițe',1600); return; }
     const id=agAddNote(ask.title,nw.map(i=>noteAlText(als[i])).join('\n\n'),ask.id); if(!id) return;
-    ask.id=id; nw.forEach(i=>{ ask.done.push(i); if(btns[i]) btns[i].classList.add('on'); });
+    ask.id=id; nw.forEach(i=>{ ask.done.push(i); if(btns[i]) btns[i].classList.add('on'); if(fbtns[i]){ fbtns[i].classList.add('on'); fbtns[i].textContent='✓ Adăugat'; } });
     const txt='✓ Adăugat în Notițe: '+(ask.done.length===als.length&&als.length>1?'tot articolul':ask.done.slice().sort((a,b)=>a-b).map(i=>noteAlLab(als[i])).join(', '));
     status.hidden=false; status.textContent=''; status.append(txt+' ',h('button',{class:'btn ghost sm',type:'button',text:'Deschide notița',onclick:openNote}));
     showToast('Adăugat în notițe ✓',1500);
@@ -2156,6 +2156,9 @@ function noteAskStart(title,als,addBot,mode){
   ask.add=add;
   if(als.length===1){ add([0],true); return; }
   const card=h('div',{class:'card noteask'},h('p',{text:'Care alineate le adaug în notițe? Apasă pe unul (poți apăsa și pe mai multe, pe rând) sau scrie numărul: „1”, „1,3”, „tot”.'}));
+  card.append(h('details',{class:'more noteall'},h('summary',{text:'Vezi toate alineatele ('+als.length+')'}),als.map((x,i)=>{
+    const fb=h('button',{class:'btn ghost sm',type:'button',text:'＋ Adaugă',onclick:()=>add([i],false)}); fbtns[i]=fb;
+    return h('div',{class:'legal noteal'},h('div',{class:'notealtx',text:noteAlText(x)}),fb); })));
   als.forEach((x,i)=>{ const b=h('button',{class:'chipbtn block',type:'button',text:(x.k?penAlLab(x.k)+' ':'')+trunc(x.d||(x.subs&&x.subs[0]&&x.subs[0].t)||'',60),onclick:()=>add([i],false)}); btns[i]=b; card.append(b); });
   card.append(h('button',{class:'chipbtn block',type:'button',text:'Tot articolul',onclick:()=>add(all,false)}),status);
   noteAsk=ask; addBot(card);
