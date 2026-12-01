@@ -1,0 +1,43 @@
+name: Compar modele (căutare semantică)
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        default: sem-input
+
+permissions:
+  contents: write
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: e5sq, repo: Xenova/multilingual-e5-small, file: onnx/model_quantized.onnx, modes: 'qp,qq'}
+          - {tag: e5sf, repo: Xenova/multilingual-e5-small, file: onnx/model.onnx, modes: 'qp,qq'}
+          - {tag: pmlq, repo: Xenova/paraphrase-multilingual-MiniLM-L12-v2, file: onnx/model_quantized.onnx, modes: none}
+          - {tag: pmlf, repo: Xenova/paraphrase-multilingual-MiniLM-L12-v2, file: onnx/model.onnx, modes: none}
+          - {tag: e5bq, repo: Xenova/multilingual-e5-base, file: onnx/model_quantized.onnx, modes: 'qp,qq'}
+          - {tag: pmpq, repo: Xenova/paraphrase-multilingual-mpnet-base-v2, file: onnx/model_quantized.onnx, modes: none}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet onnxruntime tokenizers huggingface_hub numpy
+      - name: Rulez compararea
+        run: python sem/sweep.py "${{ matrix.repo }}" "${{ matrix.file }}" "${{ matrix.tag }}" "${{ matrix.modes }}" 2>&1 | tee out.log || true
+      - name: Public rezultatele
+        run: |
+          mkdir -p /tmp/pub && cp -r out/* /tmp/pub/ 2>/dev/null || true; cp out.log /tmp/pub/
+          git config user.name "sem-bot"; git config user.email "sem-bot@users.noreply.github.com"
+          git checkout --orphan sweep-${{ matrix.tag }}
+          git rm -rf --quiet .
+          cp -r /tmp/pub/* .
+          git add -A && git commit -qm "rezultate ${{ matrix.tag }}" && git push -f origin sweep-${{ matrix.tag }}
