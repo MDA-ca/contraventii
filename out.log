@@ -1,0 +1,21 @@
+[0;93m2026-12-01 16:35:26.367021547 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+FILES ['onnx/model.onnx', 'onnx/model_bnb4.onnx', 'onnx/model_fp16.onnx', 'onnx/model_int8.onnx', 'onnx/model_q4.onnx', 'onnx/model_q4f16.onnx', 'onnx/model_quantized.onnx', 'onnx/model_uint8.onnx', 'tokenizer.json', 'tokenizer_config.json']
+inputs ['input_ids', 'attention_mask', 'token_type_ids'] MB 470.268533
+e5sf qp embed s 23.2
+  qp lab         top1/top3 c 32/45 p 8/15 l 11/16  (n [72, 42, 23])
+  qp lab+act+art top1/top3 c 33/46 p 8/15 l 11/16  (n [72, 42, 23])
+  qp all         top1/top3 c 33/46 p 9/17 l 11/16  (n [72, 42, 23])
+  qp kw          top1/top3 c 49/59 p 20/30 l 20/22  (n [72, 42, 23])
+   probe a trecut pe culoarea roșie -> [('semafor', 'kw', 0.844), ('ebrietate_loc_public', 'lab', 0.837), ('semafor', 'kw', 0.83), ('agent_oprire', 'lab', 0.826)]
+   probe radarul i-a arătat 120 în localitate -> [('viteza', 'kw', 0.806), ('girofar_radar', 'act', 0.805), ('zona_rezidentiala', 'act', 0.804), ('viteza', 'kw', 0.802)]
+   probe проехал на красный свет -> [('ls19', 'lab', 0.819), ('parasire_accident', 'kw', 0.815), ('ps61', 'kw', 0.813), ('ps93', 'kw', 0.812)]
+e5sf qq embed s 23.3
+  qq lab         top1/top3 c 33/44 p 9/16 l 14/17  (n [72, 42, 23])
+  qq lab+act+art top1/top3 c 34/47 p 9/16 l 14/17  (n [72, 42, 23])
+  qq all         top1/top3 c 34/47 p 11/17 l 14/17  (n [72, 42, 23])
+  qq kw          top1/top3 c 41/61 p 24/30 l 19/20  (n [72, 42, 23])
+   probe a trecut pe culoarea roșie -> [('semafor', 'kw', 0.874), ('ebrietate_loc_public', 'lab', 0.865), ('agent_oprire', 'lab', 0.855), ('semafor', 'kw', 0.854)]
+   probe radarul i-a arătat 120 în localitate -> [('viteza', 'kw', 0.835), ('girofar_radar', 'act', 0.832), ('viteza', 'kw', 0.831), ('girofar_radar', 'art', 0.825)]
+   probe проехал на красный свет -> [('pieton_incalcare', 'kw', 0.826), ('semafor', 'kw', 0.824), ('ps45', 'lab', 0.822), ('ps26', 'kw', 0.819)]
+GATA
