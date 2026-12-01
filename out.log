@@ -1,0 +1,21 @@
+[0;93m2026-12-01 16:35:27.922537141 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+FILES ['onnx/model.onnx', 'onnx/model_bnb4.onnx', 'onnx/model_fp16.onnx', 'onnx/model_int8.onnx', 'onnx/model_q4.onnx', 'onnx/model_q4f16.onnx', 'onnx/model_quantized.onnx', 'onnx/model_uint8.onnx', 'tokenizer.json', 'tokenizer_config.json']
+inputs ['input_ids', 'attention_mask'] MB 278.647662
+e5bq qp embed s 118.2
+  qp lab         top1/top3 c 29/45 p 11/17 l 12/19  (n [72, 42, 23])
+  qp lab+act+art top1/top3 c 29/47 p 11/17 l 12/19  (n [72, 42, 23])
+  qp all         top1/top3 c 29/48 p 13/19 l 12/21  (n [72, 42, 23])
+  qp kw          top1/top3 c 49/66 p 26/33 l 18/21  (n [72, 42, 23])
+   probe a trecut pe culoarea roșie -> [('semafor', 'kw', 0.833), ('semafor', 'kw', 0.832), ('agent_oprire', 'lab', 0.824), ('agent_oprire', 'kw', 0.819)]
+   probe radarul i-a arătat 120 în localitate -> [('ls11', 'lab', 0.833), ('agent_oprire', 'lab', 0.827), ('viteza', 'kw', 0.826), ('ls95', 'lab', 0.825)]
+   probe проехал на красный свет -> [('pieton_incalcare', 'kw', 0.786), ('ls12', 'kw', 0.785), ('semafor', 'kw', 0.781), ('ls11', 'kw', 0.78)]
+e5bq qq embed s 119.4
+  qq lab         top1/top3 c 36/49 p 11/17 l 16/20  (n [72, 42, 23])
+  qq lab+act+art top1/top3 c 36/49 p 11/17 l 16/20  (n [72, 42, 23])
+  qq all         top1/top3 c 36/49 p 12/19 l 16/20  (n [72, 42, 23])
+  qq kw          top1/top3 c 48/63 p 22/31 l 19/22  (n [72, 42, 23])
+   probe a trecut pe culoarea roșie -> [('agent_oprire', 'lab', 0.871), ('arma_alba', 'act', 0.862), ('ps92', 'lab', 0.861), ('agent_oprire', 'kw', 0.86)]
+   probe radarul i-a arătat 120 în localitate -> [('agent_oprire', 'lab', 0.863), ('ls95', 'lab', 0.856), ('ls11', 'lab', 0.855), ('viteza', 'kw', 0.855)]
+   probe проехал на красный свет -> [('pieton_incalcare', 'kw', 0.819), ('parasire_accident', 'kw', 0.816), ('cale_ferata', 'kw', 0.813), ('ps77', 'kw', 0.809)]
+GATA
