@@ -1,8 +1,6 @@
 name: Verific legile (legis.md)
 
 on:
-  schedule:
-    - cron: '17 5 * * *'   # zilnic, 07:17 ora Chișinăului
   workflow_dispatch:
 
 permissions:

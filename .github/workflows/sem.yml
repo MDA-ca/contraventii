@@ -1,0 +1,55 @@
+name: Construiesc căutarea după sens
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: ramura cu scripturile
+        default: sem-input
+      keep_n:
+        description: câți tokeni extra păstrez din vocabular
+        default: '32000'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalez bibliotecile
+        run: pip install --quiet onnx onnxruntime tokenizers huggingface_hub numpy
+      - name: Model, tokenizer, embeddings
+        env:
+          KEEP_N: ${{ inputs.keep_n }}
+        run: python sem/sem_build.py 2>&1 | tee build.log
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Biblioteca ONNX pentru browser
+        run: |
+          mkdir -p tmpnpm out/lib && cd tmpnpm && npm init -y >/dev/null && npm i onnxruntime-web 2>&1 | tail -2
+          cat node_modules/onnxruntime-web/package.json | grep '"version"' | tee -a ../build.log
+          ls -la node_modules/onnxruntime-web/dist | tee -a ../build.log
+          cd ..
+          for f in tmpnpm/node_modules/onnxruntime-web/dist/*; do
+            b=$(basename "$f"); sz=$(stat -c%s "$f")
+            case "$b" in *jsep*|*webgpu*|*webgl*|*asyncify*|*.map|*.d.ts|*.json) continue;; esac
+            if [ "$sz" -lt 16000000 ]; then cp "$f" out/lib/; fi
+          done
+          ls -la out/lib | tee -a build.log
+      - name: Public rezultatul pe ramura sem-assets
+        run: |
+          mkdir /tmp/pub && cp -r out/* /tmp/pub/ && cp build.log /tmp/pub/
+          git config user.name "sem-bot"; git config user.email "sem-bot@users.noreply.github.com"
+          git checkout --orphan sem-assets
+          git rm -rf --quiet . 
+          cp -r /tmp/pub/* .
+          git add -A && git commit -qm "rezultate căutare semantică" && git push -f origin sem-assets
