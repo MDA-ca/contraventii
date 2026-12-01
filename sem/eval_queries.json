@@ -1,0 +1,991 @@
+[
+{
+"q": "a urlat vorbe de ocară la un vecin în fața scării",
+"m": "c",
+"want": [
+"huligan_cuvinte"
+]
+},
+{
+"q": "l-a făcut cu ou și cu oțet pe controlor în autobuz, cu injurii urâte",
+"m": "c",
+"want": [
+"huligan_cuvinte"
+]
+},
+{
+"q": "a făcut pipi pe zidul școlii",
+"m": "c",
+"want": [
+"nevoi_loc_public"
+]
+},
+{
+"q": "un bărbat se ușura în spatele garajelor",
+"m": "c",
+"want": [
+"nevoi_loc_public"
+]
+},
+{
+"q": "se plimba cu o sticlă de vodcă desfăcută prin centru",
+"m": "c",
+"want": [
+"alcool_loc_public"
+]
+},
+{
+"q": "beau vin cu prietenii pe treptele magazinului",
+"m": "c",
+"want": [
+"alcool_loc_public"
+]
+},
+{
+"q": "era atât de băut că se târa pe trotuar și nu mai știa de el",
+"m": "c",
+"want": [
+"ebrietate_loc_public"
+]
+},
+{
+"q": "doarme pe jos în gară, mort de beat",
+"m": "c",
+"want": [
+"ebrietate_loc_public"
+]
+},
+{
+"q": "o femeie cere bani în piață spunând că are un copil bolnav, dar e sănătoasă",
+"m": "c",
+"want": [
+"cersit_dizabilitate"
+]
+},
+{
+"q": "strânge donații pentru un orfelinat care nu există",
+"m": "c",
+"want": [
+"cersit_caritate"
+]
+},
+{
+"q": "organizează poker pe bani într-un subsol",
+"m": "c",
+"want": [
+"jocuri_noroc"
+]
+},
+{
+"q": "o femeie citește în palmă și în cărți de joc pe stradă",
+"m": "c",
+"want": [
+"ghicit"
+]
+},
+{
+"q": "vecinii dau muzica la maxim la 2 noaptea",
+"m": "c",
+"want": [
+"liniste_noapte"
+]
+},
+{
+"q": "petrecere gălăgioasă după miezul nopții în bloc",
+"m": "c",
+"want": [
+"liniste_noapte"
+]
+},
+{
+"q": "muncitorii dau cu ciocanul în apartament duminica dimineața",
+"m": "c",
+"want": [
+"zgomot_lucrari"
+]
+},
+{
+"q": "avea un cuțit mare de vânătoare la brâu în parc",
+"m": "c",
+"want": [
+"arma_alba"
+]
+},
+{
+"q": "suporterii au aprins torțe pe tribună",
+"m": "c",
+"want": [
+"stadion_pirotehnice"
+]
+},
+{
+"q": "au zvârlit scaune pe teren la meci",
+"m": "c",
+"want": [
+"stadion_obiecte"
+]
+},
+{
+"q": "a intrat pe stadion fără să cumpere bilet",
+"m": "c",
+"want": [
+"stadion_fara_bilet"
+]
+},
+{
+"q": "a rupt afișele electorale de pe stâlpi",
+"m": "c",
+"want": [
+"afise_distrugere"
+]
+},
+{
+"q": "mergea cu 95 pe oră într-o zonă de 50",
+"m": "c",
+"want": [
+"viteza"
+]
+},
+{
+"q": "radarul i-a arătat 120 în localitate",
+"m": "c",
+"want": [
+"viteza"
+]
+},
+{
+"q": "șoferul nu era prins cu centura",
+"m": "c",
+"want": [
+"centura"
+]
+},
+{
+"q": "motociclistul mergea fără cască",
+"m": "c",
+"want": [
+"centura"
+]
+},
+{
+"q": "vorbea la mobil în timp ce conducea",
+"m": "c",
+"want": [
+"telefon_volan"
+]
+},
+{
+"q": "ținea telefonul în mână la volan și scria mesaje",
+"m": "c",
+"want": [
+"telefon_volan"
+]
+},
+{
+"q": "ducea un copil de cinci ani pe bancheta din față fără scăunel",
+"m": "c",
+"want": [
+"copii_scaun"
+]
+},
+{
+"q": "a băut două beri și s-a urcat la volan",
+"m": "c",
+"want": [
+"alcool_volan"
+]
+},
+{
+"q": "conduce deși permisul i-a fost retras anul trecut",
+"m": "c",
+"want": [
+"fara_permis"
+]
+},
+{
+"q": "nu avea permisul la el la control",
+"m": "c",
+"want": [
+"fara_acte"
+]
+},
+{
+"q": "polița de asigurare auto obligatorie a expirat luna trecută",
+"m": "c",
+"want": [
+"fara_asigurare"
+]
+},
+{
+"q": "mașina nu are verificarea tehnică la zi",
+"m": "c",
+"want": [
+"inspectie_tehnica"
+]
+},
+{
+"q": "plăcuța din spate e murdară și nu se mai citește",
+"m": "c",
+"want": [
+"numar_inmatriculare"
+]
+},
+{
+"q": "farul din dreapta nu funcționează noaptea",
+"m": "c",
+"want": [
+"lumini"
+]
+},
+{
+"q": "geamurile din față sunt prea fumurii",
+"m": "c",
+"want": [
+"defecte_tehnice"
+]
+},
+{
+"q": "a trecut pe culoarea roșie",
+"m": "c",
+"want": [
+"semafor"
+]
+},
+{
+"q": "a ignorat semnul care interzice întoarcerea",
+"m": "c",
+"want": [
+"indicatoare"
+]
+},
+{
+"q": "a depășit pe linie continuă",
+"m": "c",
+"want": [
+"manevre"
+]
+},
+{
+"q": "a lăsat mașina pe trotuar în fața porții",
+"m": "c",
+"want": [
+"parcare"
+]
+},
+{
+"q": "nu a oprit să lase pietonii să treacă pe zebră",
+"m": "c",
+"want": [
+"pieton_prioritate"
+]
+},
+{
+"q": "n-a oprit când i-a făcut semn polițistul cu bagheta",
+"m": "c",
+"want": [
+"agent_oprire"
+]
+},
+{
+"q": "nu a lăsat ambulanța să treacă cu sirena pornită",
+"m": "c",
+"want": [
+"vehicul_prioritar"
+]
+},
+{
+"q": "a lovit ușor mașina din fața lui la semafor, doar tablă îndoită",
+"m": "c",
+"want": [
+"accident_pagube"
+]
+},
+{
+"q": "a plecat de la locul accidentului după ce a zgâriat o mașină",
+"m": "c",
+"want": [
+"parasire_accident"
+]
+},
+{
+"q": "pietonul traversa în afara trecerii, printre mașini",
+"m": "c",
+"want": [
+"pieton_incalcare"
+]
+},
+{
+"q": "a trecut peste șinele de tren cu bariera coborâtă",
+"m": "c",
+"want": [
+"cale_ferata"
+]
+},
+{
+"q": "un pasager fuma în autobuz",
+"m": "c",
+"want": [
+"fumat_transport"
+]
+},
+{
+"q": "fuma în mașină cu un copil de opt ani pe bancheta din spate",
+"m": "c",
+"want": [
+"fumat_masina_minori"
+]
+},
+{
+"q": "vânzătoarea i-a dat țigări unui elev fără să-i ceară buletinul",
+"m": "c",
+"want": [
+"vanzare_minori_tutun"
+]
+},
+{
+"q": "vinde țigări de pe o masă în piață",
+"m": "c",
+"want": [
+"vanzare_tutun_ambulant"
+]
+},
+{
+"q": "soțul și-a lovit nevasta și a amenințat-o în fața copiilor",
+"m": "c",
+"want": [
+"violenta_familie"
+]
+},
+{
+"q": "a încălcat ordinul de restricție și a revenit la fosta soție",
+"m": "c",
+"want": [
+"oreu_neexecutat"
+]
+},
+{
+"q": "fuma pe scările de la intrarea în primărie",
+"m": "c",
+"want": [
+"fumat_instit",
+"fumat_inchis",
+"fumat_10m"
+]
+},
+{
+"q": "fuma la stația de autobuz sub acoperiș",
+"m": "c",
+"want": [
+"fumat_statie"
+]
+},
+{
+"q": "un tânăr fuma pe terenul de joacă al copiilor",
+"m": "c",
+"want": [
+"fumat_joaca"
+]
+},
+{
+"q": "în bar nu e afișat semnul că fumatul e interzis",
+"m": "c",
+"want": [
+"fumat_semn"
+]
+},
+{
+"q": "матерился и хамил прохожим на улице",
+"m": "c",
+"want": [
+"huligan_cuvinte"
+]
+},
+{
+"q": "распивал пиво на лавочке во дворе",
+"m": "c",
+"want": [
+"alcool_loc_public"
+]
+},
+{
+"q": "пьяный лежал на тротуаре и не мог встать",
+"m": "c",
+"want": [
+"ebrietate_loc_public"
+]
+},
+{
+"q": "ехал со скоростью сто в городе",
+"m": "c",
+"want": [
+"viteza"
+]
+},
+{
+"q": "водитель без ремня безопасности",
+"m": "c",
+"want": [
+"centura"
+]
+},
+{
+"q": "разговаривал по телефону за рулём",
+"m": "c",
+"want": [
+"telefon_volan"
+]
+},
+{
+"q": "сел за руль выпивши",
+"m": "c",
+"want": [
+"alcool_volan"
+]
+},
+{
+"q": "нет страховки на машину",
+"m": "c",
+"want": [
+"fara_asigurare"
+]
+},
+{
+"q": "проехал на красный свет",
+"m": "c",
+"want": [
+"semafor"
+]
+},
+{
+"q": "припарковался на тротуаре",
+"m": "c",
+"want": [
+"parcare"
+]
+},
+{
+"q": "муж избил жену при детях",
+"m": "c",
+"want": [
+"violenta_familie"
+]
+},
+{
+"q": "курил в автобусе",
+"m": "c",
+"want": [
+"fumat_transport"
+]
+},
+{
+"q": "громкая музыка ночью у соседей",
+"m": "c",
+"want": [
+"liniste_noapte"
+]
+},
+{
+"q": "справил нужду возле школы",
+"m": "c",
+"want": [
+"nevoi_loc_public"
+]
+},
+{
+"q": "продала сигареты школьнику",
+"m": "c",
+"want": [
+"vanzare_minori_tutun"
+]
+},
+{
+"q": "не остановился по требованию полицейского",
+"m": "c",
+"want": [
+"agent_oprire"
+]
+},
+{
+"q": "i-a dat cu cuțitul și a murit pe loc",
+"m": "p",
+"want": [
+"ps0"
+]
+},
+{
+"q": "l-a lovit cu o piatră în cap și are craniul fracturat",
+"m": "p",
+"want": [
+"ps3",
+"ps4"
+]
+},
+{
+"q": "îi spune că o să-l omoare dacă nu plătește",
+"m": "p",
+"want": [
+"ps7"
+]
+},
+{
+"q": "a furat telefonul din buzunarul unui om în autobuz",
+"m": "p",
+"want": [
+"ps21",
+"ps22",
+"ps29"
+]
+},
+{
+"q": "i-a smuls geanta din mână și a fugit",
+"m": "p",
+"want": [
+"ps23",
+"ps24"
+]
+},
+{
+"q": "i-a cerut bani ca să nu-i publice pozele intime",
+"m": "p",
+"want": [
+"ps25"
+]
+},
+{
+"q": "a păcălit o bătrână să-i dea economiile pretinzând că e de la bancă",
+"m": "p",
+"want": [
+"ps26",
+"ps22"
+]
+},
+{
+"q": "a spart geamul mașinii din răutate",
+"m": "p",
+"want": [
+"ps32"
+]
+},
+{
+"q": "a cumpărat o mașină știind că e furată",
+"m": "p",
+"want": [
+"ps33"
+]
+},
+{
+"q": "a încălcat ordonanța de protecție a soției",
+"m": "p",
+"want": [
+"ps35",
+"ps34"
+]
+},
+{
+"q": "a vândut heroină unor tineri",
+"m": "p",
+"want": [
+"ps40",
+"ps41"
+]
+},
+{
+"q": "a fost prins cu cânepă crescută în pivniță",
+"m": "p",
+"want": [
+"ps40",
+"ps41"
+]
+},
+{
+"q": "a fugit după ce a lovit un om cu mașina",
+"m": "p",
+"want": [
+"ps55"
+]
+},
+{
+"q": "a făcut scandal cu un cuțit într-o cafenea",
+"m": "p",
+"want": [
+"ps61"
+]
+},
+{
+"q": "a scris pe pereți și a distrus statuia din parc",
+"m": "p",
+"want": [
+"ps62",
+"ps32"
+]
+},
+{
+"q": "a luat mită de la un șofer ca să nu-l amendeze",
+"m": "p",
+"want": [
+"ps71"
+]
+},
+{
+"q": "a dat bani polițistului ca să-l lase în pace",
+"m": "p",
+"want": [
+"ps70"
+]
+},
+{
+"q": "polițistul și-a depășit atribuțiile și a lovit un reținut",
+"m": "p",
+"want": [
+"ps73",
+"ps72"
+]
+},
+{
+"q": "a falsificat un certificat și o ștampilă",
+"m": "p",
+"want": [
+"ps76",
+"ps75"
+]
+},
+{
+"q": "a trecut granița pe unde nu e voie",
+"m": "p",
+"want": [
+"ps77"
+]
+},
+{
+"q": "a mințit la poliție că i s-a furat mașina",
+"m": "p",
+"want": [
+"ps81"
+]
+},
+{
+"q": "a evadat din penitenciar",
+"m": "p",
+"want": [
+"ps84"
+]
+},
+{
+"q": "a obligat-o să facă sex cu forța",
+"m": "p",
+"want": [
+"ps13",
+"ps14"
+]
+},
+{
+"q": "a urmărit-o zile la rând și i-a dat târcoale acasă",
+"m": "p",
+"want": [
+"ps19"
+]
+},
+{
+"q": "a intrat fără voie în casa vecinului",
+"m": "p",
+"want": [
+"ps18"
+]
+},
+{
+"q": "a lăsat un om bolnav fără ajutor",
+"m": "p",
+"want": [
+"ps8"
+]
+},
+{
+"q": "a tăiat copaci în pădure fără aprobare",
+"m": "p",
+"want": [
+"ps46"
+]
+},
+{
+"q": "a vânat un cerb fără permis",
+"m": "p",
+"want": [
+"ps47"
+]
+},
+{
+"q": "a bătut un câine până a murit",
+"m": "p",
+"want": [
+"ps45"
+]
+},
+{
+"q": "găzduia consumatori de droguri în apartament",
+"m": "p",
+"want": [
+"ps43"
+]
+},
+{
+"q": "a pus un minor să fure",
+"m": "p",
+"want": [
+"ps37"
+]
+},
+{
+"q": "a atins o fetiță de 12 ani",
+"m": "p",
+"want": [
+"ps16",
+"ps15"
+]
+},
+{
+"q": "a retras bani de pe un card străin",
+"m": "p",
+"want": [
+"ps51",
+"ps52"
+]
+},
+{
+"q": "убил человека ножом",
+"m": "p",
+"want": [
+"ps0"
+]
+},
+{
+"q": "украл телефон из кармана",
+"m": "p",
+"want": [
+"ps21",
+"ps22",
+"ps29"
+]
+},
+{
+"q": "изнасиловал женщину",
+"m": "p",
+"want": [
+"ps13"
+]
+},
+{
+"q": "угрожал убийством",
+"m": "p",
+"want": [
+"ps7"
+]
+},
+{
+"q": "дал взятку полицейскому",
+"m": "p",
+"want": [
+"ps70"
+]
+},
+{
+"q": "продавал наркотики",
+"m": "p",
+"want": [
+"ps40",
+"ps41"
+]
+},
+{
+"q": "избил и сломал нос",
+"m": "p",
+"want": [
+"ps4",
+"ps5",
+"ps3"
+]
+},
+{
+"q": "уехал с места аварии",
+"m": "p",
+"want": [
+"ps55"
+]
+},
+{
+"q": "мошенничество по телефону",
+"m": "p",
+"want": [
+"ps26",
+"ps52"
+]
+},
+{
+"q": "cât timp pot ține un om reținut",
+"m": "l",
+"want": [
+"ls0",
+"ls1"
+]
+},
+{
+"q": "are dreptul să sune pe cineva după ce a fost reținut",
+"m": "l",
+"want": [
+"ls2",
+"ls6"
+]
+},
+{
+"q": "când trebuie chemat un avocat",
+"m": "l",
+"want": [
+"ls3"
+]
+},
+{
+"q": "vecinul a prins un hoț și mi l-a adus la secție",
+"m": "l",
+"want": [
+"ls4"
+]
+},
+{
+"q": "pot intra în casă fără mandat dacă aud strigăte",
+"m": "l",
+"want": [
+"ls56",
+"ls8"
+]
+},
+{
+"q": "cum caut pe cineva după haine, am voie să-l pipăi",
+"m": "l",
+"want": [
+"ls9",
+"ls55"
+]
+},
+{
+"q": "minorul de 15 ani a fost prins la furat, cum îl interoghez",
+"m": "l",
+"want": [
+"ls7",
+"ls17"
+]
+},
+{
+"q": "patronul nu mi-a plătit salariul de două luni",
+"m": "l",
+"want": [
+"ls73",
+"ls74"
+]
+},
+{
+"q": "m-au dat afară fără preaviz",
+"m": "l",
+"want": [
+"ls76",
+"ls74"
+]
+},
+{
+"q": "cât concediu mi se cuvine pe an",
+"m": "l",
+"want": [
+"ls82"
+]
+},
+{
+"q": "lucrez fără contract, la negru",
+"m": "l",
+"want": [
+"ls78"
+]
+},
+{
+"q": "colegul mă tot hărțuiește la serviciu",
+"m": "l",
+"want": [
+"ls89"
+]
+},
+{
+"q": "mi-a împrumutat bani și nu mi-i dă înapoi",
+"m": "l",
+"want": [
+"ls94"
+]
+},
+{
+"q": "chiriașul nu plătește și vreau să-l scot din apartament",
+"m": "l",
+"want": [
+"ls98"
+]
+},
+{
+"q": "câinele vecinului m-a mușcat",
+"m": "l",
+"want": [
+"ls110"
+]
+},
+{
+"q": "cine moștenește după ce moare tatăl meu fără testament",
+"m": "l",
+"want": [
+"ls123"
+]
+},
+{
+"q": "am găsit un portofel pe stradă ce fac cu el",
+"m": "l",
+"want": [
+"ls102"
+]
+},
+{
+"q": "când pot folosi pistolul de serviciu",
+"m": "l",
+"want": [
+"ls68"
+]
+},
+{
+"q": "pot folosi cătușele la un agresiv",
+"m": "l",
+"want": [
+"ls67",
+"ls66"
+]
+},
+{
+"q": "кто может задержать подозреваемого",
+"m": "l",
+"want": [
+"ls0"
+]
+},
+{
+"q": "должник не возвращает деньги",
+"m": "l",
+"want": [
+"ls94"
+]
+},
+{
+"q": "задолженность по зарплате",
+"m": "l",
+"want": [
+"ls73"
+]
+},
+{
+"q": "наследство после смерти отца",
+"m": "l",
+"want": [
+"ls123"
+]
+}
+]
