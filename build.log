@@ -1,0 +1,195 @@
+[0;93m2026-12-01 16:30:55.864893709 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+FILES ['.gitattributes', 'README.md', 'config.json', 'onnx/model.onnx', 'onnx/model_bnb4.onnx', 'onnx/model_fp16.onnx', 'onnx/model_int8.onnx', 'onnx/model_q4.onnx', 'onnx/model_q4f16.onnx', 'onnx/model_quantized.onnx', 'onnx/model_uint8.onnx', 'quant_config.json', 'sentencepiece.bpe.model', 'special_tokens_map.json', 'tokenizer.json', 'tokenizer_config.json']
+orig model MB 118.308185
+tok type Unigram V 250002 unk 3
+first pieces ['<s>', '<pad>', '</s>', '<unk>', ',', '.']
+post_processor {"type": "TemplateProcessing", "single": [{"SpecialToken": {"id": "<s>", "type_id": 0}}, {"Sequence": {"id": "A", "type_id": 0}}, {"SpecialToken": {"id": "</s>", "type_id": 0}}], "pair": [{"SpecialToken": {"id": "<s>", "type_id": 0}}, {"Sequence": {"id": "A", "type_id": 0}}, {"SpecialToken": {"id": "</s>", "type_id": 0}}, {"SpecialToken": {"id": "</s>", "type_id": 0}}, {"Sequence": {"id": "B", "type_id": 0}}, {"SpecialToken": {"id": "</s>", "type_id": 0}}], "special_tokens": {"</s>": {"id": "</s>", "ids": [2], "tokens": ["</s>"]}, "<s>": {"id": "<s>", "ids": [0], "tokens": ["<s>"]}}}
+added [(0, '<s>'), (1, '<pad>'), (2, '</s>'), (3, '<unk>'), (250001, '<mask>')]
+normalizer {"type": "Sequence", "normalizers": [{"type": "Precompiled", "precompiled_charsmap": "ALQCAACEAAAAAACAAQAAgMz8AgC4BQAAhyIAgMzkAgC4PQAAeyIAgMzsAgC4BQAAiyIAgMw8AADNvAAAmwkAgJ4JAIChCQCAgx0AAIAZAACBGQAAPR
+pre_tok {"type": "Metaspace", "replacement": "\u2581", "add_prefix_space": true}
+tokeni folosiți în corpus 9232
+păstrăm 41236 din 250002
+tokenizer.json MB 1.640522
+inputs ['input_ids', 'attention_mask', 'token_type_ids'] outputs ['last_hidden_state']
+INIT embeddings.word_embeddings.weight_quantized [250037, 384] 2
+INIT onnx::MatMul_1536_quantized [384, 1536] 3
+INIT onnx::MatMul_1537_quantized [1536, 384] 3
+INIT onnx::MatMul_1549_quantized [384, 1536] 3
+INIT onnx::MatMul_1550_quantized [1536, 384] 3
+INIT onnx::MatMul_1562_quantized [384, 1536] 3
+INIT onnx::MatMul_1563_quantized [1536, 384] 3
+INIT onnx::MatMul_1575_quantized [384, 1536] 3
+INIT onnx::MatMul_1576_quantized [1536, 384] 3
+INIT onnx::MatMul_1588_quantized [384, 1536] 3
+INIT onnx::MatMul_1589_quantized [1536, 384] 3
+INIT onnx::MatMul_1601_quantized [384, 1536] 3
+INIT onnx::MatMul_1602_quantized [1536, 384] 3
+INIT onnx::MatMul_1614_quantized [384, 1536] 3
+INIT onnx::MatMul_1615_quantized [1536, 384] 3
+INIT onnx::MatMul_1627_quantized [384, 1536] 3
+INIT onnx::MatMul_1628_quantized [1536, 384] 3
+INIT onnx::MatMul_1640_quantized [384, 1536] 3
+INIT onnx::MatMul_1641_quantized [1536, 384] 3
+INIT onnx::MatMul_1653_quantized [384, 1536] 3
+INIT onnx::MatMul_1654_quantized [1536, 384] 3
+INIT onnx::MatMul_1666_quantized [384, 1536] 3
+INIT onnx::MatMul_1667_quantized [1536, 384] 3
+INIT onnx::MatMul_1679_quantized [384, 1536] 3
+INIT onnx::MatMul_1680_quantized [1536, 384] 3
+EMB embeddings.word_embeddings.weight_quantized [250037, 384]
+PRUNE embeddings.word_embeddings.weight_quantized [250037, 384] -> [41236, 384]
+pruned model MB 38.128601
+session inputs ['input_ids', 'attention_mask', 'token_type_ids']
+orig 150 pasaje s 3.0
+COS tăiat vs original: medie 0.9956 min 0.9687 p5 0.9778
+corpus (4396, 384) s 70.8
+  MISS c l-a făcut cu ou și cu oțet pe controlor în autobuz, cu injurii urâte | așteptat ['huligan_cuvinte'] | top3 ['huligan_prejudecata', 'pieton_incalcare', 'agent_oprire']
+  MISS c a făcut pipi pe zidul școlii | așteptat ['nevoi_loc_public'] | top3 ['huligan_prejudecata', 'ebrietate_loc_public', 'ghicit']
+  MISS c un bărbat se ușura în spatele garajelor | așteptat ['nevoi_loc_public'] | top3 ['agent_oprire', 'zgomot_lucrari', 'comportament_agresiv']
+  MISS c se plimba cu o sticlă de vodcă desfăcută prin centru | așteptat ['alcool_loc_public'] | top3 ['ebrietate_loc_public', 'ghicit', 'arma_ebrietate']
+  MISS c beau vin cu prietenii pe treptele magazinului | așteptat ['alcool_loc_public'] | top3 ['vanzare_tutun_ambulant', 'vanzare_minori_tutun', 'arma_loc_aglomerat']
+  MISS c o femeie citește în palmă și în cărți de joc pe stradă | așteptat ['ghicit'] | top3 ['huligan_cuvinte', 'jocuri_noroc', 'ebrietate_loc_public']
+  MISS c petrecere gălăgioasă după miezul nopții în bloc | așteptat ['liniste_noapte'] | top3 ['zgomot_lucrari', 'ebrietate_loc_public', 'arma_ebrietate']
+  MISS c avea un cuțit mare de vânătoare la brâu în parc | așteptat ['arma_alba'] | top3 ['arma_ebrietate', 'ghicit', 'fumat_joaca']
+  MISS c au zvârlit scaune pe teren la meci | așteptat ['stadion_obiecte'] | top3 ['zgomot_lucrari', 'arma_ebrietate', 'agent_oprire']
+  MISS c radarul i-a arătat 120 în localitate | așteptat ['viteza'] | top3 ['agent_oprire', 'huligan_prejudecata', 'arma_ebrietate']
+  MISS c șoferul nu era prins cu centura | așteptat ['centura'] | top3 ['agent_oprire', 'inspectie_tehnica', 'fara_acte']
+  MISS c motociclistul mergea fără cască | așteptat ['centura'] | top3 ['agent_oprire', 'viteza', 'parasire_accident']
+  MISS c ducea un copil de cinci ani pe bancheta din față fără scăunel | așteptat ['copii_scaun'] | top3 ['vanzare_minori_tutun', 'cersit_caritate', 'ebrietate_loc_public']
+  MISS c plăcuța din spate e murdară și nu se mai citește | așteptat ['numar_inmatriculare'] | top3 ['ebrietate_loc_public', 'cersit_dizabilitate', 'cersit_caritate']
+  MISS c a trecut pe culoarea roșie | așteptat ['semafor'] | top3 ['ebrietate_loc_public', 'agent_oprire', 'parasire_accident']
+  MISS c a ignorat semnul care interzice întoarcerea | așteptat ['indicatoare'] | top3 ['agent_oprire', 'fumat_semn', 'zgomot_lucrari']
+  MISS c a depășit pe linie continuă | așteptat ['manevre'] | top3 ['viteza', 'ebrietate_loc_public', 'parasire_accident']
+  MISS c a lăsat mașina pe trotuar în fața porții | așteptat ['parcare'] | top3 ['agent_oprire', 'arma_ebrietate', 'parasire_accident']
+  MISS c nu a lăsat ambulanța să treacă cu sirena pornită | așteptat ['vehicul_prioritar'] | top3 ['agent_oprire', 'fara_asigurare', 'inspectie_tehnica']
+  MISS c a lovit ușor mașina din fața lui la semafor, doar tablă îndoită | așteptat ['accident_pagube'] | top3 ['agent_oprire', 'semafor', 'cersit_dizabilitate']
+  MISS c pietonul traversa în afara trecerii, printre mașini | așteptat ['pieton_incalcare'] | top3 ['cale_ferata', 'viteza', 'agent_oprire']
+  MISS c матерился и хамил прохожим на улице | așteptat ['huligan_cuvinte'] | top3 ['ghicit', 'arma_loc_aglomerat', 'cale_ferata']
+  MISS c водитель без ремня безопасности | așteptat ['centura'] | top3 ['fara_asigurare', 'conducere_preventiva', 'fara_permis']
+  MISS c проехал на красный свет | așteptat ['semafor'] | top3 ['arma_ebrietate', 'viteza', 'agent_oprire']
+  MISS c припарковался на тротуаре | așteptat ['parcare'] | top3 ['arma_ebrietate', 'parasire_accident', 'huligan_prejudecata']
+  MISS c справил нужду возле школы | așteptat ['nevoi_loc_public'] | top3 ['huligan_prejudecata', 'arma_ebrietate', 'cersit_caritate']
+  MISS p l-a lovit cu o piatră în cap și are craniul fracturat | așteptat ['ps3', 'ps4'] | top3 ['ps0', 'ps9', 'ps8']
+  MISS p i-a smuls geanta din mână și a fugit | așteptat ['ps23', 'ps24'] | top3 ['ps19', 'ps47', 'ps9']
+  MISS p i-a cerut bani ca să nu-i publice pozele intime | așteptat ['ps25'] | top3 ['ps103', 'ps51', 'ps79']
+  MISS p a păcălit o bătrână să-i dea economiile pretinzând că e de la bancă | așteptat ['ps26', 'ps22'] | top3 ['ps8', 'ps33', 'ps103']
+  MISS p a spart geamul mașinii din răutate | așteptat ['ps32'] | top3 ['ps55', 'ps58', 'ps116']
+  MISS p a cumpărat o mașină știind că e furată | așteptat ['ps33'] | top3 ['ps58', 'ps55', 'ps57']
+  MISS p a încălcat ordonanța de protecție a soției | așteptat ['ps35', 'ps34'] | top3 ['ps87', 'ps79', 'ps66']
+  MISS p a vândut heroină unor tineri | așteptat ['ps40', 'ps41'] | top3 ['ps39', 'ps90', 'ps10']
+  MISS p a fost prins cu cânepă crescută în pivniță | așteptat ['ps40', 'ps41'] | top3 ['ps0', 'ps98', 'ps47']
+  MISS p a făcut scandal cu un cuțit într-o cafenea | așteptat ['ps61'] | top3 ['ps8', 'ps25', 'ps17']
+  MISS p a luat mită de la un șofer ca să nu-l amendeze | așteptat ['ps71'] | top3 ['ps8', 'ps58', 'ps55']
+  MISS p a dat bani polițistului ca să-l lase în pace | așteptat ['ps70'] | top3 ['ps19', 'ps94', 'ps79']
+  MISS p a falsificat un certificat și o ștampilă | așteptat ['ps76', 'ps75'] | top3 ['ps20', 'ps83', 'ps58']
+  MISS p a trecut granița pe unde nu e voie | așteptat ['ps77'] | top3 ['ps103', 'ps8', 'ps55']
+  MISS p a mințit la poliție că i s-a furat mașina | așteptat ['ps81'] | top3 ['ps58', 'ps19', 'ps55']
+  MISS p a evadat din penitenciar | așteptat ['ps84'] | top3 ['ps94', 'ps1', 'ps90']
+  MISS p a urmărit-o zile la rând și i-a dat târcoale acasă | așteptat ['ps19'] | top3 ['ps39', 'ps103', 'ps93']
+  MISS p a intrat fără voie în casa vecinului | așteptat ['ps18'] | top3 ['ps103', 'ps8', 'ps0']
+  MISS p găzduia consumatori de droguri în apartament | așteptat ['ps43'] | top3 ['ps111', 'ps18', 'ps40']
+  MISS p a pus un minor să fure | așteptat ['ps37'] | top3 ['ps39', 'ps17', 'ps16']
+  MISS p a retras bani de pe un card străin | așteptat ['ps51', 'ps52'] | top3 ['ps27', 'ps79', 'ps103']
+  MISS p изнасиловал женщину | așteptat ['ps13'] | top3 ['ps18', 'ps35', 'ps15']
+  MISS p угрожал убийством | așteptat ['ps7'] | top3 ['ps18', 'ps0', 'ps34']
+  MISS p дал взятку полицейскому | așteptat ['ps70'] | top3 ['ps20', 'ps94', 'ps79']
+  MISS p избил и сломал нос | așteptat ['ps4', 'ps5', 'ps3'] | top3 ['ps8', 'ps1', 'ps0']
+  MISS p мошенничество по телефону | așteptat ['ps26', 'ps52'] | top3 ['ps97', 'ps20', 'ps98']
+  MISS l cum caut pe cineva după haine, am voie să-l pipăi | așteptat ['ls9', 'ls55'] | top3 ['ls69', 'ls28', 'ls43']
+  MISS l minorul de 15 ani a fost prins la furat, cum îl interoghez | așteptat ['ls7', 'ls17'] | top3 ['ls4', 'ls120', 'ls32']
+  MISS l m-au dat afară fără preaviz | așteptat ['ls76', 'ls74'] | top3 ['ls41', 'ls103', 'ls93']
+  MISS l când pot folosi pistolul de serviciu | așteptat ['ls68'] | top3 ['ls41', 'ls69', 'ls62']
+  MISS l pot folosi cătușele la un agresiv | așteptat ['ls67', 'ls66'] | top3 ['ls43', 'ls61', 'ls69']
+EVAL semantic (n, top1, top3): {'c': [72, 32, 46], 'p': [42, 11, 16], 'l': [23, 13, 18]}
+GATA [{'f': 'model.p0', 'n': 16777216, 'sha': '85cadc0958171ba7'}, {'f': 'model.p1', 'n': 16777216, 'sha': 'ef4d7094f587ec88'}, {'f': 'model.p2', 'n': 4574169, 'sha': 'c5554e5d446a3cf9'}]
+  "version": "1.31.1",
+total 144120
+drwxr-xr-x 2 runner runner     4096 Dec  1 16:32 .
+drwxr-xr-x 5 runner runner     4096 Dec  1 16:32 ..
+-rw-r--r-- 1 runner runner    53457 Dec  1 16:32 ort-wasm-simd-threaded.asyncify.mjs
+-rw-r--r-- 1 runner runner 28747738 Dec  1 16:32 ort-wasm-simd-threaded.asyncify.wasm
+-rw-r--r-- 1 runner runner    47250 Dec  1 16:32 ort-wasm-simd-threaded.jsep.mjs
+-rw-r--r-- 1 runner runner 29520971 Dec  1 16:32 ort-wasm-simd-threaded.jsep.wasm
+-rw-r--r-- 1 runner runner    51321 Dec  1 16:32 ort-wasm-simd-threaded.jspi.mjs
+-rw-r--r-- 1 runner runner 17920659 Dec  1 16:32 ort-wasm-simd-threaded.jspi.wasm
+-rw-r--r-- 1 runner runner    24738 Dec  1 16:32 ort-wasm-simd-threaded.mjs
+-rw-r--r-- 1 runner runner 14848852 Dec  1 16:32 ort-wasm-simd-threaded.wasm
+-rw-r--r-- 1 runner runner   869537 Dec  1 16:32 ort.all.bundle.min.mjs
+-rw-r--r-- 1 runner runner  3294135 Dec  1 16:32 ort.all.bundle.min.mjs.map
+-rw-r--r-- 1 runner runner  6060527 Dec  1 16:32 ort.all.js
+-rw-r--r-- 1 runner runner   823379 Dec  1 16:32 ort.all.min.js
+-rw-r--r-- 1 runner runner  3165855 Dec  1 16:32 ort.all.min.js.map
+-rw-r--r-- 1 runner runner   823307 Dec  1 16:32 ort.all.min.mjs
+-rw-r--r-- 1 runner runner  3165803 Dec  1 16:32 ort.all.min.mjs.map
+-rw-r--r-- 1 runner runner  5977507 Dec  1 16:32 ort.all.mjs
+-rw-r--r-- 1 runner runner   417713 Dec  1 16:32 ort.bundle.min.mjs
+-rw-r--r-- 1 runner runner  1562273 Dec  1 16:32 ort.bundle.min.mjs.map
+-rw-r--r-- 1 runner runner  2720706 Dec  1 16:32 ort.js
+-rw-r--r-- 1 runner runner   120674 Dec  1 16:32 ort.jspi.bundle.min.mjs
+-rw-r--r-- 1 runner runner   526567 Dec  1 16:32 ort.jspi.bundle.min.mjs.map
+-rw-r--r-- 1 runner runner   735154 Dec  1 16:32 ort.jspi.js
+-rw-r--r-- 1 runner runner    70975 Dec  1 16:32 ort.jspi.min.js
+-rw-r--r-- 1 runner runner   405686 Dec  1 16:32 ort.jspi.min.js.map
+-rw-r--r-- 1 runner runner    70904 Dec  1 16:32 ort.jspi.min.mjs
+-rw-r--r-- 1 runner runner   405639 Dec  1 16:32 ort.jspi.min.mjs.map
+-rw-r--r-- 1 runner runner   724806 Dec  1 16:32 ort.jspi.mjs
+-rw-r--r-- 1 runner runner   371810 Dec  1 16:32 ort.min.js
+-rw-r--r-- 1 runner runner  1436132 Dec  1 16:32 ort.min.js.map
+-rw-r--r-- 1 runner runner   371734 Dec  1 16:32 ort.min.mjs
+-rw-r--r-- 1 runner runner  1436081 Dec  1 16:32 ort.min.mjs.map
+-rw-r--r-- 1 runner runner  2687426 Dec  1 16:32 ort.mjs
+-rw-r--r-- 1 runner runner    29279 Dec  1 16:32 ort.node.min.js
+-rw-r--r-- 1 runner runner   168364 Dec  1 16:32 ort.node.min.js.map
+-rw-r--r-- 1 runner runner    29181 Dec  1 16:32 ort.node.min.mjs
+-rw-r--r-- 1 runner runner   168601 Dec  1 16:32 ort.node.min.mjs.map
+-rw-r--r-- 1 runner runner    77024 Dec  1 16:32 ort.wasm.bundle.min.mjs
+-rw-r--r-- 1 runner runner   414141 Dec  1 16:32 ort.wasm.bundle.min.mjs.map
+-rw-r--r-- 1 runner runner   632080 Dec  1 16:32 ort.wasm.js
+-rw-r--r-- 1 runner runner    53796 Dec  1 16:32 ort.wasm.min.js
+-rw-r--r-- 1 runner runner   348793 Dec  1 16:32 ort.wasm.min.js.map
+-rw-r--r-- 1 runner runner    53725 Dec  1 16:32 ort.wasm.min.mjs
+-rw-r--r-- 1 runner runner   348745 Dec  1 16:32 ort.wasm.min.mjs.map
+-rw-r--r-- 1 runner runner   623434 Dec  1 16:32 ort.wasm.mjs
+-rw-r--r-- 1 runner runner  3608571 Dec  1 16:32 ort.webgl.js
+-rw-r--r-- 1 runner runner   473821 Dec  1 16:32 ort.webgl.min.js
+-rw-r--r-- 1 runner runner  1916963 Dec  1 16:32 ort.webgl.min.js.map
+-rw-r--r-- 1 runner runner   473681 Dec  1 16:32 ort.webgl.min.mjs
+-rw-r--r-- 1 runner runner  1916603 Dec  1 16:32 ort.webgl.min.mjs.map
+-rw-r--r-- 1 runner runner  3555235 Dec  1 16:32 ort.webgl.mjs
+-rw-r--r-- 1 runner runner   122491 Dec  1 16:32 ort.webgpu.bundle.min.mjs
+-rw-r--r-- 1 runner runner   542899 Dec  1 16:32 ort.webgpu.bundle.min.mjs.map
+-rw-r--r-- 1 runner runner   735137 Dec  1 16:32 ort.webgpu.js
+-rw-r--r-- 1 runner runner    70811 Dec  1 16:32 ort.webgpu.min.js
+-rw-r--r-- 1 runner runner   405567 Dec  1 16:32 ort.webgpu.min.js.map
+-rw-r--r-- 1 runner runner    70742 Dec  1 16:32 ort.webgpu.min.mjs
+-rw-r--r-- 1 runner runner   405520 Dec  1 16:32 ort.webgpu.min.mjs.map
+-rw-r--r-- 1 runner runner   724785 Dec  1 16:32 ort.webgpu.mjs
+total 38420
+drwxr-xr-x 2 runner runner     4096 Dec  1 16:32 .
+drwxr-xr-x 3 runner runner     4096 Dec  1 16:32 ..
+-rw-r--r-- 1 runner runner    51321 Dec  1 16:32 ort-wasm-simd-threaded.jspi.mjs
+-rw-r--r-- 1 runner runner    24738 Dec  1 16:32 ort-wasm-simd-threaded.mjs
+-rw-r--r-- 1 runner runner 14848852 Dec  1 16:32 ort-wasm-simd-threaded.wasm
+-rw-r--r-- 1 runner runner   869537 Dec  1 16:32 ort.all.bundle.min.mjs
+-rw-r--r-- 1 runner runner  6060527 Dec  1 16:32 ort.all.js
+-rw-r--r-- 1 runner runner   823379 Dec  1 16:32 ort.all.min.js
+-rw-r--r-- 1 runner runner   823307 Dec  1 16:32 ort.all.min.mjs
+-rw-r--r-- 1 runner runner  5977507 Dec  1 16:32 ort.all.mjs
+-rw-r--r-- 1 runner runner   417713 Dec  1 16:32 ort.bundle.min.mjs
+-rw-r--r-- 1 runner runner  2720706 Dec  1 16:32 ort.js
+-rw-r--r-- 1 runner runner   120674 Dec  1 16:32 ort.jspi.bundle.min.mjs
+-rw-r--r-- 1 runner runner   735154 Dec  1 16:32 ort.jspi.js
+-rw-r--r-- 1 runner runner    70975 Dec  1 16:32 ort.jspi.min.js
+-rw-r--r-- 1 runner runner    70904 Dec  1 16:32 ort.jspi.min.mjs
+-rw-r--r-- 1 runner runner   724806 Dec  1 16:32 ort.jspi.mjs
+-rw-r--r-- 1 runner runner   371810 Dec  1 16:32 ort.min.js
+-rw-r--r-- 1 runner runner   371734 Dec  1 16:32 ort.min.mjs
+-rw-r--r-- 1 runner runner  2687426 Dec  1 16:32 ort.mjs
+-rw-r--r-- 1 runner runner    29279 Dec  1 16:32 ort.node.min.js
+-rw-r--r-- 1 runner runner    29181 Dec  1 16:32 ort.node.min.mjs
+-rw-r--r-- 1 runner runner    77024 Dec  1 16:32 ort.wasm.bundle.min.mjs
+-rw-r--r-- 1 runner runner   632080 Dec  1 16:32 ort.wasm.js
+-rw-r--r-- 1 runner runner    53796 Dec  1 16:32 ort.wasm.min.js
+-rw-r--r-- 1 runner runner    53725 Dec  1 16:32 ort.wasm.min.mjs
+-rw-r--r-- 1 runner runner   623434 Dec  1 16:32 ort.wasm.mjs

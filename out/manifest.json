@@ -1,0 +1,1 @@
+{"parts": [{"f": "model.p0", "n": 16777216, "sha": "85cadc0958171ba7"}, {"f": "model.p1", "n": 16777216, "sha": "ef4d7094f587ec88"}, {"f": "model.p2", "n": 4574169, "sha": "c5554e5d446a3cf9"}], "total": 38128601, "pad": 1, "prefix_q": "query: ", "prefix_p": "passage: ", "vocab": 41236}
