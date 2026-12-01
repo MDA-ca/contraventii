@@ -1,0 +1,27 @@
+name: Verific legile (legis.md)
+
+on:
+  schedule:
+    - cron: '17 5 * * *'   # zilnic, 07:17 ora Chișinăului
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test acces legis.md
+        run: |
+          set -x
+          for u in "https://www.legis.md/cautare/getResults?doc_id=156328&lang=ro" "https://www.legis.md/cautare/downloadpdf/153355"; do
+            curl -sS -L -m 60 -A "Mozilla/5.0" -o /tmp/out.bin -D /tmp/h.txt "$u" || true
+            head -n 12 /tmp/h.txt; ls -la /tmp/out.bin; file /tmp/out.bin
+            head -c 1500 /tmp/out.bin | strings | head -30
+            echo "=========="
+          done
+          curl -sS -L -m 60 -A "Mozilla/5.0" "https://www.legis.md/cautare/getResults?doc_id=156328&lang=ro" -o legi/probe_page.html || true
+          grep -o -i -E 'downloadpdf/[0-9]+|doc_id=[0-9]+|versiun[^<]{0,80}|redac[^<]{0,80}|modific[^<]{0,80}' legi/probe_page.html | sort | uniq -c | sort -rn | head -60
