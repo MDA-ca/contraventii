@@ -1,0 +1,13 @@
+[0;93m2026-12-01 16:35:28.085298662 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+FILES ['onnx/model.onnx', 'onnx/model_bnb4.onnx', 'onnx/model_fp16.onnx', 'onnx/model_int8.onnx', 'onnx/model_q4.onnx', 'onnx/model_q4f16.onnx', 'onnx/model_quantized.onnx', 'onnx/model_uint8.onnx', 'tokenizer.json', 'tokenizer_config.json']
+inputs ['input_ids', 'attention_mask'] MB 278.647663
+pmpq none embed s 26.2
+  none lab       top1/top3 c 11/17 p 5/9 l 5/8  (n [72, 42, 23])
+  none lab+act+art top1/top3 c 19/28 p 7/11 l 5/8  (n [72, 42, 23])
+  none all       top1/top3 c 29/42 p 11/14 l 7/13  (n [72, 42, 23])
+  none kw        top1/top3 c 31/43 p 14/20 l 10/17  (n [72, 42, 23])
+   probe a trecut pe culoarea roșie -> [('ls35', 'lab', 0.756), ('ps110', 'lab', 0.751), ('ps30', 'lab', 0.739), ('ls100', 'lab', 0.738)]
+   probe radarul i-a arătat 120 în localitate -> [('viteza', 'kw', 0.619), ('viteza', 'kw', 0.599), ('girofar_radar', 'kw', 0.582), ('girofar_radar', 'kw', 0.574)]
+   probe проехал на красный свет -> [('ps29', 'lab', 0.721), ('ls95', 'lab', 0.718), ('ps55', 'kw', 0.717), ('ps25', 'lab', 0.694)]
+GATA
